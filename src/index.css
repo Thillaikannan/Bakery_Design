@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #120D0A;
+  --color-flour: #F6F0E4;
+  --color-crust: #D49B54;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --brand-bg: #120D0A;
+  --brand-ink: #F6F0E4;
+  --brand-accent: #D49B54;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle warm flour-dust film grain */
+.film-grain {
+  background-image: radial-gradient(rgba(246, 240, 228, 0.045) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120D0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 155, 84, 0.4);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
