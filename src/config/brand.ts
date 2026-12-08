@@ -90,7 +90,7 @@ export const BRAND: BrandConfig = {
     body: 'Plus Jakarta Sans',
   },
   assets: {
-    heroPhoto: './assets/krish-box-hero.jpg',
+    heroPhoto: './assets/krish-box-hero-hq.jpg',
     productCutout: './assets/product-cutout.png',
     sequences: {
       hero: {

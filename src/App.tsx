@@ -351,36 +351,22 @@ export function App() {
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden will-change-transform"
             >
               <div className="absolute inset-0 overflow-hidden bg-[#120D0A]">
-                {/* Soft dark ambient studio extension for widescreen viewports */}
-                <img
-                  src={BRAND.assets.heroPhoto}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
-                />
-
-                {/* Full Krish Bakery box photo framed cleanly without cropping the K logo */}
+                {/* Full-bleed 16:9 high-quality Krish Bakery box & flower bed background */}
                 <div
                   ref={heroBgRef}
-                  className="relative flex h-full w-full items-center justify-center pb-16 will-change-transform sm:pb-12"
-                  style={{
-                    transform: 'scale(1.0)',
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 78% 78% at 50% 48%, #000 54%, transparent 98%)',
-                    maskImage:
-                      'radial-gradient(ellipse 78% 78% at 50% 48%, #000 54%, transparent 98%)',
-                  }}
+                  className="h-full w-full will-change-transform"
+                  style={{ transform: 'scale(1.02)' }}
                 >
                   <img
                     src={BRAND.assets.heroPhoto}
                     alt="Krish Bakery and Sweets celebration box"
-                    className="h-[74%] w-auto max-w-[92vw] rounded-2xl object-contain brightness-[0.95] contrast-[1.08] saturate-[1.06] sm:h-[82%]"
+                    className="h-full w-full object-cover object-[50%_36%] brightness-[0.92] contrast-[1.06] saturate-[1.04]"
                   />
                 </div>
 
-                {/* High-contrast top and bottom dark scrims for crisp typography */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#120D0A]/90 via-[#120D0A]/45 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#120D0A] via-[#120D0A]/82 to-transparent" />
+                {/* Top & bottom dark scrims for crisp navbar and headline contrast */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120D0A]/85 via-[#120D0A]/35 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#120D0A] via-[#120D0A]/78 to-transparent" />
               </div>
 
               <div
