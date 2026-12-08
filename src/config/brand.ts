@@ -25,6 +25,7 @@ export interface BrandConfig {
     body: string
   }
   assets: {
+    heroPhoto: string
     productCutout: string
     sequences: Record<'hero' | 'scene2' | 'scene3' | 'reveal', SceneSequenceConfig>
   }
@@ -63,6 +64,8 @@ export interface BrandConfig {
   }
   footer: {
     tagline: string
+    address: string
+    phone: string
     email: string
     hours: string
     copyright: string
@@ -87,6 +90,7 @@ export const BRAND: BrandConfig = {
     body: 'Plus Jakarta Sans',
   },
   assets: {
+    heroPhoto: './assets/krish-box-hero.jpg',
     productCutout: './assets/product-cutout.png',
     sequences: {
       hero: {
@@ -159,19 +163,21 @@ export const BRAND: BrandConfig = {
     chapter: '04 — Signature Tin',
     eyebrow: 'Fresh Daily Bakery Box',
     backdropLine1: 'KRISH',
-    backdropLine2: 'BAKERY',
-    productSubtitle: 'Krish Bakery Signature Cake & Pastry Box · Packed Fresh',
-    labelTop: 'FRESH BAKERY · 2026',
-    labelTitle: 'KRISH BAKERY',
-    labelOrigin: 'SIGNATURE CAKES',
-    labelBatch: 'BAKED FRESH DAILY',
+    backdropLine2: 'BAKERY & SWEETS',
+    productSubtitle: 'Krish Bakery and Sweets · Signature Celebration Box',
+    labelTop: 'BAKERY AND SWEETS',
+    labelTitle: 'KRISH',
+    labelOrigin: 'SIGNATURE CAKES & SWEETS',
+    labelBatch: 'VALLIOOR · 94428 84577',
     ctaLabel: 'Order now',
   },
   footer: {
-    tagline: 'Fresh cakes, breads, and pastries baked daily.',
+    tagline: 'Fresh cakes, puffs, breads, snacks & sweets daily.',
+    address: 'No 296 VBR Complex, Radhapuram Road, (Old Busstand), Vallioor',
+    phone: '94428 84577',
     email: 'orders@krishbakery.com',
     hours: 'Open Daily · 6:00 AM – 9:00 PM',
-    copyright: '© 2026 Krish Bakery. All rights reserved.',
+    copyright: '© 2026 Krish Bakery and Sweets. All rights reserved.',
     links: [
       { label: 'Cake Layers', href: '#sensory' },
       { label: 'Cake Craft', href: '#craft' },

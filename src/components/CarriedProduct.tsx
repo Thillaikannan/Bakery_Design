@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react'
 import { BRAND } from '../config/brand'
+import { KrishLogoMark } from './KrishLogoMark'
 
 export interface CarriedProductState {
   opacity: number
@@ -135,17 +136,18 @@ export const CarriedProduct = forwardRef<CarriedProductHandle>(
               </div>
 
               <div className="my-auto flex flex-col items-center">
-                <span className="font-body text-[clamp(4px,0.44vw,5.5px)] tracking-[0.18em] text-[#120D0A]/65 uppercase">
-                  {BRAND.reveal.labelTop}
-                </span>
+                <KrishLogoMark className="mb-0.5 h-5 w-5 text-[#8E5B24] sm:h-6 sm:w-6" />
                 <span
-                  className="mt-0.5 font-display text-[clamp(11px,1.35vw,16px)] leading-tight font-semibold tracking-[0.1em] text-[#120D0A]"
+                  className="font-display text-[clamp(14px,1.75vw,21px)] leading-none font-semibold tracking-[0.16em] text-[#120D0A]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {BRAND.reveal.labelTitle}
                 </span>
+                <span className="mt-0.5 font-body text-[clamp(4px,0.44vw,5.5px)] tracking-[0.2em] text-[#120D0A]/75 uppercase">
+                  {BRAND.reveal.labelTop}
+                </span>
                 <div className="my-1 h-px w-8 bg-[#8E5B24]/60" />
-                <span className="font-body text-[clamp(4.5px,0.48vw,6px)] font-medium tracking-[0.14em] text-[#8E5B24] uppercase">
+                <span className="font-body text-[clamp(4.5px,0.48vw,6px)] font-medium tracking-[0.12em] text-[#8E5B24] uppercase">
                   {BRAND.reveal.labelOrigin}
                 </span>
               </div>

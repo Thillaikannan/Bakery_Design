@@ -15,6 +15,7 @@ import {
 import { TopNav } from './components/TopNav'
 import { OrderDrawer } from './components/OrderDrawer'
 import { ProductsDrawer } from './components/ProductsDrawer'
+import { KrishLogoMark } from './components/KrishLogoMark'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -47,7 +48,7 @@ export function App() {
   const scrollProgressRef = useRef(0)
   const scrollVelocityRef = useRef(0)
 
-  const heroSeqRef = useRef<CakeStageHandle | null>(null)
+  const heroBgRef = useRef<HTMLImageElement | null>(null)
   const scene2SeqRef = useRef<CakeStageHandle | null>(null)
   const scene3SeqRef = useRef<CakeStageHandle | null>(null)
   const revealSeqRef = useRef<CakeStageHandle | null>(null)
@@ -77,8 +78,13 @@ export function App() {
       progressBarRef.current.style.transform = `scaleX(${p})`
     }
 
-    // 1. Frame sequence scrubbing
-    heroSeqRef.current?.setProgress(segment(p, 0.0, 0.25))
+    // 1. Frame sequence & Hero photo scrubbing
+    const heroProg = segment(p, 0.0, 0.25)
+    if (heroBgRef.current) {
+      const heroScale = lerp(1.02, 1.15, heroProg)
+      const heroShiftY = lerp(0, -3, heroProg)
+      heroBgRef.current.style.transform = `translate3d(0, ${heroShiftY}%, 0) scale(${heroScale})`
+    }
     scene2SeqRef.current?.setProgress(segment(p, 0.22, 0.52))
     scene3SeqRef.current?.setProgress(segment(p, 0.50, 0.78))
     revealSeqRef.current?.setProgress(segment(p, 0.75, 0.98))
@@ -344,9 +350,17 @@ export function App() {
               id="hero"
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden will-change-transform"
             >
-              <div className="absolute inset-0">
-                <CakeStageCanvas ref={heroSeqRef} mode="hero" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0A] via-[#120D0A]/25 to-[#120D0A]/55" />
+              <div className="absolute inset-0 overflow-hidden">
+                <img
+                  ref={heroBgRef}
+                  src={BRAND.assets.heroPhoto}
+                  alt="Krish Bakery and Sweets celebration box"
+                  className="h-full w-full object-cover object-center will-change-transform"
+                  style={{ transform: 'scale(1.02)' }}
+                />
+                {/* Balanced espresso vignette so the Krish Bakery box & petals stay vibrant while text reads cleanly */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0A] via-[#120D0A]/45 to-[#120D0A]/65" />
+                <div className="pointer-events-none absolute inset-0 bg-[#120D0A]/25" />
               </div>
 
               <div
@@ -520,21 +534,23 @@ export function App() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120D0A]/55 via-transparent to-[#120D0A]/85" />
               </div>
 
-              {/* Giant Stacked Display Headline sitting BEHIND the z-20 CarriedProduct Tin */}
+              {/* Giant Stacked Display Headline + K Logo Mark sitting BEHIND the z-20 CarriedProduct Tin */}
               <div
                 ref={revealHeadlineRef}
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pb-16 text-center select-none will-change-transform sm:pb-20"
               >
+                <KrishLogoMark className="mb-2 h-16 w-16 text-[#D49B54]/45 sm:h-24 sm:w-24" />
                 <span
-                  className="font-display text-[20vw] leading-[0.86] font-normal tracking-[0.1em] text-[#F6F0E4]/55 sm:text-[16vw] lg:text-[13.5vw]"
+                  className="font-display text-[20vw] leading-[0.86] font-normal tracking-[0.12em] text-[#F6F0E4]/55 sm:text-[15vw] lg:text-[13vw]"
                   style={{
                     fontFamily: 'var(--font-display)',
                     textShadow: '0 8px 64px rgba(18, 13, 10, 0.95)',
                   }}
                 >
                   {BRAND.reveal.backdropLine1}
-                  <br />
+                </span>
+                <span className="mt-2 text-xs tracking-[0.42em] text-[#D49B54]/85 uppercase sm:text-base">
                   {BRAND.reveal.backdropLine2}
                 </span>
               </div>
@@ -592,16 +608,35 @@ export function App() {
         >
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
-              <div
-                className="font-display text-3xl tracking-[0.14em] text-[#F6F0E4] uppercase sm:text-4xl"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {BRAND.brandName}
+              <div className="flex items-center gap-3">
+                <KrishLogoMark className="h-9 w-9 text-[#D49B54]" />
+                <div>
+                  <div
+                    className="font-display text-3xl leading-none tracking-[0.14em] text-[#F6F0E4] uppercase sm:text-4xl"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    KRISH
+                  </div>
+                  <div className="mt-1 text-[10px] tracking-[0.26em] text-[#D49B54] uppercase">
+                    Bakery and Sweets
+                  </div>
+                </div>
               </div>
-              <p className="mt-2 text-xs tracking-[0.18em] text-[#F6F0E4]/55 uppercase">
+              <p className="mt-3 text-xs tracking-[0.16em] text-[#F6F0E4]/60 uppercase">
                 {BRAND.footer.tagline}
               </p>
-              <p className="mt-4 text-xs text-[#D49B54]">{BRAND.footer.email}</p>
+              <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F6F0E4]/75">
+                {BRAND.footer.address}
+              </p>
+              <p className="mt-1.5 text-xs text-[#D49B54]">
+                <a
+                  href={`tel:${BRAND.footer.phone.replace(/\s+/g, '')}`}
+                  className="hover:underline"
+                >
+                  +91 {BRAND.footer.phone}
+                </a>{' '}
+                · {BRAND.footer.email}
+              </p>
             </div>
 
             <div className="flex flex-col gap-6 md:items-end">

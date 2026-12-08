@@ -1,4 +1,4 @@
-import { BRAND } from '../config/brand'
+import { KrishLogoMark } from './KrishLogoMark'
 
 interface TopNavProps {
   activeChapter: number
@@ -23,14 +23,20 @@ export function TopNav({
         <button
           type="button"
           onClick={() => onNavigate(0)}
-          className="pointer-events-auto text-left transition-opacity hover:opacity-80"
+          className="pointer-events-auto flex items-center gap-2.5 text-left transition-opacity hover:opacity-80"
         >
-          <span
-            className="font-display text-xl tracking-[0.14em] text-[#F6F0E4] uppercase sm:text-[26px]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {BRAND.brandName}
-          </span>
+          <KrishLogoMark className="h-7 w-7 text-[#D49B54] sm:h-8 sm:w-8" />
+          <div className="flex flex-col leading-none">
+            <span
+              className="font-display text-xl tracking-[0.16em] text-[#F6F0E4] uppercase sm:text-2xl"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              KRISH
+            </span>
+            <span className="text-[8px] tracking-[0.22em] text-[#D49B54] uppercase sm:text-[9px]">
+              Bakery & Sweets
+            </span>
+          </div>
         </button>
 
         <nav
