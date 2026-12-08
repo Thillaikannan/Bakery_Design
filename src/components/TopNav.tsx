@@ -23,7 +23,7 @@ export function TopNav({
         <button
           type="button"
           onClick={() => onNavigate(0)}
-          className="pointer-events-auto flex items-center gap-2.5 text-left transition-opacity hover:opacity-80"
+          className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#F6F0E4]/10 bg-[#120D0A]/70 px-3.5 py-1.5 text-left backdrop-blur-md transition-opacity hover:opacity-85 sm:px-4 sm:py-2"
         >
           <KrishLogoMark className="h-7 w-7 text-[#D49B54] sm:h-8 sm:w-8" />
           <div className="flex flex-col leading-none">
