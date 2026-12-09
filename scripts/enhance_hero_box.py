@@ -10,7 +10,6 @@ OUT = Path(r"d:\UI_Design\public\assets\krish-box-hero-hq.jpg")
 
 TARGET_W, TARGET_H = 2048, 1152
 
-
 def make_horizontal_feather_mask(width: int, height: int, feather_l: int, feather_r: int) -> Image.Image:
     mask = Image.new("L", (width, height), 255)
     px = mask.load()

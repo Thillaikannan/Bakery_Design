@@ -714,10 +714,11 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
         if (mode === 'hero' && heroBoxRoot && heroLidPivot && heroCakeGroup) {
           // 1. Box descends top-to-down on page load AND glides down onto petals with scroll
-          const dropY = (1 - ent) * 2.25 + (1 - smooth(0.0, 0.35, p)) * 0.55 - smooth(0.0, 0.35, p) * 0.14
+          const dropY = (1 - ent) * 2.25 + (1 - smooth(0.0, 0.35, p)) * 0.5 - smooth(0.0, 0.35, p) * 0.16
           heroBoxRoot.position.y = dropY
           heroBoxRoot.rotation.y = -0.44 + ease * 0.24
-          heroBoxRoot.rotation.x = 0.14 * (1 - smooth(0.15, 0.7, p))
+          // Steep downward pitch toward viewer (~80% face-on view of lid, easing slightly as lid opens)
+          heroBoxRoot.rotation.x = 0.48 - smooth(0.22, 0.78, p) * 0.2
 
           // 2. Lid hinges open smoothly backward/upward as you scroll (0.16 -> 0.78)
           const openProg = smooth(0.16, 0.78, p)
@@ -731,8 +732,8 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
             heroCakeSpot.intensity = openProg * 28
           }
 
-          camera.position.set(0, 2.35 - ease * 0.35, 5.55 - ease * 0.95)
-          camera.lookAt(0, 0.05 + cakeRise * 0.12, 0)
+          camera.position.set(0, 2.85 - ease * 0.4, 5.25 - ease * 0.85)
+          camera.lookAt(0, 0.02 + cakeRise * 0.12, 0)
         } else if (mode === 'scene2') {
           camera.position.set(
             1.65 - ease * 0.65,
