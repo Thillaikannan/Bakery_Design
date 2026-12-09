@@ -365,8 +365,8 @@ export function App() {
                 </div>
 
                 {/* Top & bottom dark scrims for crisp navbar and headline contrast */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120D0A]/85 via-[#120D0A]/35 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#120D0A] via-[#120D0A]/78 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#120D0A]/90 via-[#120D0A]/40 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#120D0A] from-15% via-[#120D0A]/85 via-55% to-transparent" />
               </div>
 
               <div
@@ -375,24 +375,24 @@ export function App() {
                   activeChapter === 0 ? 'pointer-events-auto' : 'pointer-events-none'
                 }`}
               >
-                <div className="max-w-xl">
-                  <p className="text-[11px] tracking-[0.28em] text-[#D49B54] uppercase">
+                <div className="max-w-xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
+                  <p className="text-[11px] font-medium tracking-[0.28em] text-[#E5AD64] uppercase">
                     {BRAND.hero.eyebrow}
                   </p>
                   <h1
-                    className="mt-3 font-display text-5xl leading-[0.94] font-light tracking-tight text-[#F6F0E4] sm:text-7xl lg:text-[88px]"
+                    className="mt-3 font-display text-5xl leading-[0.94] font-normal tracking-tight text-[#F6F0E4] sm:text-7xl lg:text-[88px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {BRAND.hero.headlineLine1}
                     <br />
-                    <span className="italic text-[#F6F0E4]/90">
+                    <span className="italic text-[#F6F0E4]">
                       {BRAND.hero.headlineLine2}
                     </span>
                   </h1>
                 </div>
 
-                <div className="flex max-w-sm flex-col items-start gap-5 md:items-end md:text-right">
-                  <p className="text-xs leading-relaxed text-[#F6F0E4]/80 sm:text-sm">
+                <div className="flex max-w-sm flex-col items-start gap-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] md:items-end md:text-right">
+                  <p className="text-xs leading-relaxed text-[#F6F0E4]/90 sm:text-sm">
                     {BRAND.hero.subcopy}
                   </p>
                   <button
