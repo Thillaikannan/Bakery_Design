@@ -10,10 +10,12 @@ export type CakeSceneMode = 'hero' | 'scene2' | 'scene3' | 'reveal'
 
 export interface CakeStageHandle {
   setProgress: (progress: number) => void
+  setEntrance?: (entrance: number) => void
 }
 
 interface CakeStageCanvasProps {
   mode: CakeSceneMode
+  transparent?: boolean
   className?: string
 }
 
@@ -22,8 +24,7 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   const envScene = new THREE.Scene()
   envScene.background = new THREE.Color('#120D0A')
 
-  // Warm overhead softbox + two crisp vertical studio strip lights
-  const stripMatWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.8, 2.0, 1.25) })
+  const stripMatWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 1.25) })
   const stripMatSoft = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.6, 1.35) })
   const stripMatGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.45, 0.55) })
 
@@ -59,7 +60,6 @@ function createSpongeBumpTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#999999'
   ctx.fillRect(0, 0, size, size)
 
-  // Fine organic crumb pores
   for (let i = 0; i < 4200; i++) {
     const x = (Math.sin(i * 12.9898) * 43758.5453) % 1
     const y = (Math.sin(i * 78.233) * 19341.123) % 1
@@ -154,10 +154,9 @@ function makeCaramelDripGeometry(radius: number, height: number): THREE.BufferGe
       0.22 * Math.cos(ang * 8.0 - 1.1) +
       0.14 * Math.sin(ang * 13.0 + 0.8)
 
-    const normY = (y + height * 0.5) / height // 0 bottom .. 1 top
-    const bottomDrop = (1 - normY) * Math.pow(Math.max(0, dripProfile), 1.45) * 0.52
+    const normY = (y + height * 0.5) / height
+    const bottomDrop = (1 - normY) * Math.pow(Math.max(0, dripProfile), 1.45) * 0.42
     const newY = y - bottomDrop
-    // Slight meniscus bulge at the bottom edge of each caramel drip
     const tipMask = Math.exp(-Math.pow((normY - 0.08) / 0.1, 2))
     const scaleR = 1 + tipMask * 0.012
     pos.setXYZ(i, x * scaleR, newY, z * scaleR)
@@ -167,16 +166,24 @@ function makeCaramelDripGeometry(radius: number, height: number): THREE.BufferGe
 }
 
 export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>(
-  function CakeStageCanvas({ mode, className = '' }, ref) {
+  function CakeStageCanvas({ mode, transparent = false, className = '' }, ref) {
     const mountRef = useRef<HTMLDivElement | null>(null)
     const progressRef = useRef(0)
+    const entranceRef = useRef(1)
     const renderTriggerRef = useRef<(() => void) | null>(null)
 
     useImperativeHandle(ref, () => ({
       setProgress(p: number) {
         const clamped = Math.max(0, Math.min(1, p))
-        if (Math.abs(clamped - progressRef.current) > 0.0005) {
+        if (Math.abs(clamped - progressRef.current) > 0.0004) {
           progressRef.current = clamped
+          renderTriggerRef.current?.()
+        }
+      },
+      setEntrance(e: number) {
+        const clamped = Math.max(0, Math.min(1, e))
+        if (Math.abs(clamped - entranceRef.current) > 0.0004) {
+          entranceRef.current = clamped
           renderTriggerRef.current?.()
         }
       },
@@ -191,43 +198,47 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: false,
+        alpha: transparent,
         powerPreference: 'high-performance',
       })
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
       renderer.setSize(width, height)
       renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 1.18
+      renderer.toneMappingExposure = 1.15
       renderer.shadowMap.enabled = true
       renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      if (transparent) {
+        renderer.setClearColor(0x000000, 0)
+      }
       container.appendChild(renderer.domElement)
 
       const scene = new THREE.Scene()
-      scene.background = new THREE.Color('#120D0A')
-      scene.fog = new THREE.FogExp2('#120D0A', 0.085)
+      if (!transparent) {
+        scene.background = new THREE.Color('#120D0A')
+        scene.fog = new THREE.FogExp2('#120D0A', 0.085)
+      }
 
       const envTex = createStudioEnvMap(renderer)
       scene.environment = envTex
 
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40)
 
-      // Studio lighting setup
-      const ambient = new THREE.AmbientLight('#F6F0E4', 0.42)
+      const ambient = new THREE.AmbientLight('#F6F0E4', mode === 'hero' ? 0.72 : 0.42)
       scene.add(ambient)
 
-      const keyLight = new THREE.SpotLight('#FFE8C8', 58, 18, Math.PI / 4.2, 0.55, 1.4)
-      keyLight.position.set(-3.2, 5.2, 3.8)
+      const keyLight = new THREE.SpotLight('#FFE8C8', 56, 20, Math.PI / 3.8, 0.55, 1.35)
+      keyLight.position.set(-2.8, 5.6, 4.2)
       keyLight.castShadow = true
       keyLight.shadow.mapSize.set(1024, 1024)
       keyLight.shadow.bias = -0.0005
       scene.add(keyLight)
 
-      const rimLight = new THREE.PointLight('#D49B54', 36, 14, 1.5)
+      const rimLight = new THREE.PointLight('#D49B54', 32, 14, 1.5)
       rimLight.position.set(3.4, 2.4, -3.2)
       scene.add(rimLight)
 
-      const fillLight = new THREE.DirectionalLight('#F6F0E4', 0.55)
-      fillLight.position.set(3.0, 2.0, 4.0)
+      const fillLight = new THREE.DirectionalLight('#F6F0E4', 0.65)
+      fillLight.position.set(3.0, 2.2, 4.2)
       scene.add(fillLight)
 
       const stageGroup = new THREE.Group()
@@ -235,107 +246,250 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
       const disposables: Array<{ dispose: () => void }> = [envTex]
 
-      // Matte studio floor
-      const floorGeo = new THREE.PlaneGeometry(24, 24)
-      const floorMat = new THREE.MeshStandardMaterial({
-        color: '#120D0A',
-        roughness: 0.72,
-        metalness: 0.08,
-      })
-      const floor = new THREE.Mesh(floorGeo, floorMat)
-      floor.rotation.x = -Math.PI / 2
-      floor.position.y = -1.05
-      floor.receiveShadow = true
-      scene.add(floor)
-      disposables.push(floorGeo, floorMat)
+      // Hero-specific articulated refs
+      let heroBoxRoot: THREE.Group | null = null
+      let heroLidPivot: THREE.Group | null = null
+      let heroCakeGroup: THREE.Group | null = null
+      let heroCakeSpot: THREE.PointLight | null = null
+
+      if (!transparent) {
+        const floorGeo = new THREE.PlaneGeometry(24, 24)
+        const floorMat = new THREE.MeshStandardMaterial({
+          color: '#120D0A',
+          roughness: 0.72,
+          metalness: 0.08,
+        })
+        const floor = new THREE.Mesh(floorGeo, floorMat)
+        floor.rotation.x = -Math.PI / 2
+        floor.position.y = -1.05
+        floor.receiveShadow = true
+        scene.add(floor)
+        disposables.push(floorGeo, floorMat)
+      }
 
       if (mode === 'hero') {
-        // Dark Chocolate Mirror-Glaze Cake + Glossy Caramel Drip + Gold Leaf + Pedestal
-        const cakeGeo = makeBeveledCylinderGeometry(1.18, 0.96, 0.09, 128)
+        heroBoxRoot = new THREE.Group()
+        stageGroup.add(heroBoxRoot)
+
+        const loader = new THREE.TextureLoader()
+        const maxAniso = renderer.capabilities.getMaxAnisotropy()
+
+        const lidTex = loader.load('./assets/krish-lid-texture.jpg', () => {
+          renderTriggerRef.current?.()
+        })
+        lidTex.colorSpace = THREE.SRGBColorSpace
+        lidTex.anisotropy = Math.min(8, maxAniso)
+
+        const sideTex = loader.load('./assets/krish-side-texture.jpg', () => {
+          renderTriggerRef.current?.()
+        })
+        sideTex.colorSpace = THREE.SRGBColorSpace
+        sideTex.anisotropy = Math.min(8, maxAniso)
+        disposables.push(lidTex, sideTex)
+
+        const boxW = 2.08
+        const boxD = 2.08
+        const boxH = 0.84
+
+        const outerWallMat = new THREE.MeshStandardMaterial({
+          map: sideTex,
+          roughness: 0.42,
+          metalness: 0.05,
+        })
+        const goldPaperMat = new THREE.MeshStandardMaterial({
+          color: '#eab048',
+          roughness: 0.44,
+          metalness: 0.06,
+        })
+        const innerBoxMat = new THREE.MeshStandardMaterial({
+          color: '#f2e6d0',
+          roughness: 0.72,
+          side: THREE.DoubleSide,
+        })
+        disposables.push(outerWallMat, goldPaperMat, innerBoxMat)
+
+        // Box floor + inner dark cake pad
+        const bottomGeo = new THREE.BoxGeometry(boxW, 0.04, boxD)
+        const bottomMesh = new THREE.Mesh(bottomGeo, goldPaperMat)
+        bottomMesh.position.y = -boxH * 0.5 + 0.02
+        bottomMesh.castShadow = true
+        bottomMesh.receiveShadow = true
+        heroBoxRoot.add(bottomMesh)
+
+        const padGeo = new THREE.CylinderGeometry(0.92, 0.94, 0.04, 64)
+        const padMat = new THREE.MeshStandardMaterial({
+          color: '#1b1410',
+          roughness: 0.48,
+          metalness: 0.2,
+        })
+        const padMesh = new THREE.Mesh(padGeo, padMat)
+        padMesh.position.y = -boxH * 0.5 + 0.06
+        padMesh.receiveShadow = true
+        heroBoxRoot.add(padMesh)
+        disposables.push(bottomGeo, padGeo, padMat)
+
+        // 4 outer box walls (front, back, left, right) + inner cream lining
+        const wallGeoZ = new THREE.PlaneGeometry(boxW, boxH)
+        const wallGeoX = new THREE.PlaneGeometry(boxD, boxH)
+
+        const frontWall = new THREE.Mesh(wallGeoZ, outerWallMat)
+        frontWall.position.set(0, 0, boxD * 0.5)
+        frontWall.castShadow = true
+        heroBoxRoot.add(frontWall)
+
+        const backWall = new THREE.Mesh(wallGeoZ, outerWallMat)
+        backWall.position.set(0, 0, -boxD * 0.5)
+        backWall.rotation.y = Math.PI
+        heroBoxRoot.add(backWall)
+
+        const leftWall = new THREE.Mesh(wallGeoX, outerWallMat)
+        leftWall.position.set(-boxW * 0.5, 0, 0)
+        leftWall.rotation.y = -Math.PI / 2
+        leftWall.castShadow = true
+        heroBoxRoot.add(leftWall)
+
+        const rightWall = new THREE.Mesh(wallGeoX, outerWallMat)
+        rightWall.position.set(boxW * 0.5, 0, 0)
+        rightWall.rotation.y = Math.PI / 2
+        rightWall.castShadow = true
+        heroBoxRoot.add(rightWall)
+
+        // Inner box walls so when lid opens, interior looks like thick clean bakery board
+        const innerFront = new THREE.Mesh(wallGeoZ, innerBoxMat)
+        innerFront.position.set(0, 0, boxD * 0.5 - 0.015)
+        innerFront.rotation.y = Math.PI
+        const innerBack = new THREE.Mesh(wallGeoZ, innerBoxMat)
+        innerBack.position.set(0, 0, -boxD * 0.5 + 0.015)
+        const innerLeft = new THREE.Mesh(wallGeoX, innerBoxMat)
+        innerLeft.position.set(-boxW * 0.5 + 0.015, 0, 0)
+        innerLeft.rotation.y = Math.PI / 2
+        const innerRight = new THREE.Mesh(wallGeoX, innerBoxMat)
+        innerRight.position.set(boxW * 0.5 - 0.015, 0, 0)
+        innerRight.rotation.y = -Math.PI / 2
+        heroBoxRoot.add(innerFront, innerBack, innerLeft, innerRight)
+        disposables.push(wallGeoZ, wallGeoX)
+
+        // Hinged Top Lid pivoted along back edge (z = -boxD/2, y = +boxH/2)
+        heroLidPivot = new THREE.Group()
+        heroLidPivot.position.set(0, boxH * 0.5, -boxD * 0.5)
+        heroBoxRoot.add(heroLidPivot)
+
+        const lidW = boxW + 0.05
+        const lidD = boxD + 0.05
+        const skirtH = 0.16
+
+        const lidTopMat = new THREE.MeshStandardMaterial({
+          map: lidTex,
+          roughness: 0.34,
+          metalness: 0.04,
+        })
+        const lidTopGeo = new THREE.PlaneGeometry(lidW, lidD)
+        const lidTop = new THREE.Mesh(lidTopGeo, lidTopMat)
+        lidTop.rotation.x = -Math.PI / 2
+        lidTop.position.set(0, 0.01, lidD * 0.5 - 0.025)
+        lidTop.castShadow = true
+        heroLidPivot.add(lidTop)
+
+        // Clean ivory underside of lid visible as it opens
+        const lidInnerGeo = new THREE.PlaneGeometry(lidW - 0.02, lidD - 0.02)
+        const lidInner = new THREE.Mesh(lidInnerGeo, innerBoxMat)
+        lidInner.rotation.x = Math.PI / 2
+        lidInner.position.set(0, 0.005, lidD * 0.5 - 0.025)
+        heroLidPivot.add(lidInner)
+
+        // Overhanging golden lid skirts around front, left, right
+        const skirtGeoZ = new THREE.PlaneGeometry(lidW, skirtH)
+        const skirtGeoX = new THREE.PlaneGeometry(lidD, skirtH)
+        const skirtFront = new THREE.Mesh(skirtGeoZ, goldPaperMat)
+        skirtFront.position.set(0, -skirtH * 0.5 + 0.01, lidD - 0.025)
+        const skirtLeft = new THREE.Mesh(skirtGeoX, goldPaperMat)
+        skirtLeft.position.set(-lidW * 0.5, -skirtH * 0.5 + 0.01, lidD * 0.5 - 0.025)
+        skirtLeft.rotation.y = -Math.PI / 2
+        const skirtRight = new THREE.Mesh(skirtGeoX, goldPaperMat)
+        skirtRight.position.set(lidW * 0.5, -skirtH * 0.5 + 0.01, lidD * 0.5 - 0.025)
+        skirtRight.rotation.y = Math.PI / 2
+        heroLidPivot.add(skirtFront, skirtLeft, skirtRight)
+        disposables.push(lidTopMat, lidTopGeo, lidInnerGeo, skirtGeoZ, skirtGeoX)
+
+        // Chocolate Truffle & Caramel-Drip Cake nestled inside the box
+        heroCakeGroup = new THREE.Group()
+        heroCakeGroup.position.set(0, -0.08, 0)
+        heroBoxRoot.add(heroCakeGroup)
+
+        const cakeGeo = makeBeveledCylinderGeometry(0.76, 0.56, 0.07, 96)
         const ganacheMat = new THREE.MeshPhysicalMaterial({
-          color: '#1f110b',
+          color: '#22120c',
           roughness: 0.14,
           metalness: 0.04,
           clearcoat: 1.0,
           clearcoatRoughness: 0.05,
-          reflectivity: 0.95,
         })
-        const cake = new THREE.Mesh(cakeGeo, ganacheMat)
-        cake.position.y = 0.06
-        cake.castShadow = true
-        cake.receiveShadow = true
-        stageGroup.add(cake)
-        disposables.push(cakeGeo, ganacheMat)
+        const cakeMesh = new THREE.Mesh(cakeGeo, ganacheMat)
+        cakeMesh.castShadow = true
+        cakeMesh.receiveShadow = true
+        heroCakeGroup.add(cakeMesh)
 
-        // Caramel top crown disc + drip collar
-        const topCaramelGeo = new THREE.CylinderGeometry(1.11, 1.18, 0.045, 128)
+        const topDiscGeo = new THREE.CylinderGeometry(0.71, 0.76, 0.035, 96)
         const caramelMat = new THREE.MeshPhysicalMaterial({
-          color: '#b8621c',
+          color: '#c26b20',
           roughness: 0.08,
           metalness: 0.02,
           clearcoat: 1.0,
           clearcoatRoughness: 0.03,
-          ior: 1.52,
         })
-        const topCaramel = new THREE.Mesh(topCaramelGeo, caramelMat)
-        topCaramel.position.y = 0.53
-        topCaramel.castShadow = true
-        stageGroup.add(topCaramel)
+        const topDisc = new THREE.Mesh(topDiscGeo, caramelMat)
+        topDisc.position.y = 0.275
+        heroCakeGroup.add(topDisc)
 
-        const dripGeo = makeCaramelDripGeometry(1.18, 0.42)
-        const drip = new THREE.Mesh(dripGeo, caramelMat)
-        drip.position.y = 0.34
-        drip.castShadow = true
-        stageGroup.add(drip)
-        disposables.push(topCaramelGeo, dripGeo, caramelMat)
+        const dripGeo = makeCaramelDripGeometry(0.76, 0.26)
+        const dripMesh = new THREE.Mesh(dripGeo, caramelMat)
+        dripMesh.position.y = 0.16
+        heroCakeGroup.add(dripMesh)
 
-        // Delicate gold-leaf shards on cake crown
-        const goldLeafGeo = new THREE.BoxGeometry(0.11, 0.015, 0.07)
+        // Whipped cream & gold truffle spheres crowning the revealed cake
+        const creamGeo = new THREE.SphereGeometry(0.085, 24, 24)
+        const creamMat = new THREE.MeshStandardMaterial({
+          color: '#f4ead9',
+          roughness: 0.45,
+        })
+        const goldBallGeo = new THREE.SphereGeometry(0.055, 20, 20)
         const goldMat = new THREE.MeshStandardMaterial({
-          color: '#e0ae63',
-          roughness: 0.22,
+          color: '#e5b262',
+          roughness: 0.2,
           metalness: 0.94,
         })
-        const shardPositions: Array<[number, number, number, number]> = [
-          [-0.22, 0.565, 0.18, 0.4],
-          [0.18, 0.565, -0.14, 1.1],
-          [0.05, 0.565, 0.32, 2.2],
-          [-0.36, 0.565, -0.24, 0.8],
-        ]
-        shardPositions.forEach(([sx, sy, sz, rotY]) => {
-          const shard = new THREE.Mesh(goldLeafGeo, goldMat)
-          shard.position.set(sx, sy, sz)
-          shard.rotation.y = rotY
-          stageGroup.add(shard)
-        })
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2
+          const cMesh = new THREE.Mesh(creamGeo, creamMat)
+          cMesh.position.set(Math.cos(a) * 0.46, 0.32, Math.sin(a) * 0.46)
+          heroCakeGroup.add(cMesh)
 
-        // Dark slate & brushed gold pedestal
-        const standTopGeo = makeBeveledCylinderGeometry(1.42, 0.1, 0.02, 128)
-        const slateMat = new THREE.MeshStandardMaterial({
-          color: '#1b1816',
-          roughness: 0.52,
-          metalness: 0.15,
-        })
-        const standTop = new THREE.Mesh(standTopGeo, slateMat)
-        standTop.position.y = -0.47
-        standTop.castShadow = true
-        standTop.receiveShadow = true
-        stageGroup.add(standTop)
+          const gMesh = new THREE.Mesh(goldBallGeo, goldMat)
+          gMesh.position.set(Math.cos(a + 0.52) * 0.34, 0.31, Math.sin(a + 0.52) * 0.34)
+          heroCakeGroup.add(gMesh)
+        }
+        const centerTruffle = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 24), ganacheMat)
+        centerTruffle.position.set(0, 0.33, 0)
+        heroCakeGroup.add(centerTruffle)
 
-        const rimGeo = new THREE.TorusGeometry(1.41, 0.014, 24, 128)
-        const rim = new THREE.Mesh(rimGeo, goldMat)
-        rim.rotation.x = Math.PI / 2
-        rim.position.y = -0.43
-        stageGroup.add(rim)
+        // Dedicated warm spotlight that illuminates the cake as the box opens
+        heroCakeSpot = new THREE.PointLight('#ffdca8', 0, 6, 1.4)
+        heroCakeSpot.position.set(0, 1.35, 0.6)
+        heroBoxRoot.add(heroCakeSpot)
 
-        const stemGeo = new THREE.CylinderGeometry(0.26, 0.44, 0.55, 64)
-        const stem = new THREE.Mesh(stemGeo, slateMat)
-        stem.position.y = -0.78
-        stem.castShadow = true
-        stageGroup.add(stem)
-        disposables.push(goldLeafGeo, goldMat, standTopGeo, slateMat, rimGeo, stemGeo)
+        disposables.push(
+          cakeGeo,
+          ganacheMat,
+          topDiscGeo,
+          caramelMat,
+          dripGeo,
+          creamGeo,
+          creamMat,
+          goldBallGeo,
+          goldMat,
+          centerTruffle.geometry
+        )
       } else if (mode === 'scene2') {
-        // Macro 5-Layer Celebration Cake Slice Cross-Section
         const spongeBump = createSpongeBumpTexture()
         disposables.push(spongeBump)
 
@@ -346,19 +500,19 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           clearcoat?: number
           bump?: THREE.Texture
         }> = [
-          { h: 0.14, color: '#1b0f0a', roughness: 0.1, clearcoat: 1.0 },     // Top Dark Chocolate Glaze
-          { h: 0.18, color: '#efe4d4', roughness: 0.55 },                      // Whipped Vanilla Cream
-          { h: 0.28, color: '#bc7b38', roughness: 0.88, bump: spongeBump },    // Honey Sponge
-          { h: 0.12, color: '#422414', roughness: 0.42 },                      // Roasted Nut Crunch
-          { h: 0.28, color: '#b47232', roughness: 0.88, bump: spongeBump },    // Honey Sponge
-          { h: 0.16, color: '#21120c', roughness: 0.25, clearcoat: 0.65 },     // Rich Fudge Base
+          { h: 0.14, color: '#1b0f0a', roughness: 0.1, clearcoat: 1.0 },
+          { h: 0.18, color: '#efe4d4', roughness: 0.55 },
+          { h: 0.28, color: '#bc7b38', roughness: 0.88, bump: spongeBump },
+          { h: 0.12, color: '#422414', roughness: 0.42 },
+          { h: 0.28, color: '#b47232', roughness: 0.88, bump: spongeBump },
+          { h: 0.16, color: '#21120c', roughness: 0.25, clearcoat: 0.65 },
         ]
 
         const radius = 1.65
         const totalH = layerSpecs.reduce((s, l) => s + l.h, 0)
         let cursorY = totalH * 0.5
 
-        layerSpecs.forEach((spec, idx) => {
+        layerSpecs.forEach((spec) => {
           const geo = new THREE.CylinderGeometry(
             radius,
             radius,
@@ -385,34 +539,30 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           stageGroup.add(mesh)
           disposables.push(geo, mat)
 
-          // Add inner cut faces for the slice wedge so macro layers look crisp & solid
-          if (idx === 0 || true) {
-            const cutPlaneGeo = new THREE.PlaneGeometry(radius, spec.h)
-            const cutFace1 = new THREE.Mesh(cutPlaneGeo, mat)
-            cutFace1.position.set(
-              Math.sin(-Math.PI * 0.22) * radius * 0.5,
-              mesh.position.y,
-              Math.cos(-Math.PI * 0.22) * radius * 0.5
-            )
-            cutFace1.rotation.y = -Math.PI * 0.22 - Math.PI / 2
-            stageGroup.add(cutFace1)
+          const cutPlaneGeo = new THREE.PlaneGeometry(radius, spec.h)
+          const cutFace1 = new THREE.Mesh(cutPlaneGeo, mat)
+          cutFace1.position.set(
+            Math.sin(-Math.PI * 0.22) * radius * 0.5,
+            mesh.position.y,
+            Math.cos(-Math.PI * 0.22) * radius * 0.5
+          )
+          cutFace1.rotation.y = -Math.PI * 0.22 - Math.PI / 2
+          stageGroup.add(cutFace1)
 
-            const cutFace2 = new THREE.Mesh(cutPlaneGeo, mat)
-            const endAngle = -Math.PI * 0.22 + Math.PI * 1.48
-            cutFace2.position.set(
-              Math.sin(endAngle) * radius * 0.5,
-              mesh.position.y,
-              Math.cos(endAngle) * radius * 0.5
-            )
-            cutFace2.rotation.y = endAngle + Math.PI / 2
-            stageGroup.add(cutFace2)
-            disposables.push(cutPlaneGeo)
-          }
+          const cutFace2 = new THREE.Mesh(cutPlaneGeo, mat)
+          const endAngle = -Math.PI * 0.22 + Math.PI * 1.48
+          cutFace2.position.set(
+            Math.sin(endAngle) * radius * 0.5,
+            mesh.position.y,
+            Math.cos(endAngle) * radius * 0.5
+          )
+          cutFace2.rotation.y = endAngle + Math.PI / 2
+          stageGroup.add(cutFace2)
+          disposables.push(cutPlaneGeo)
 
           cursorY -= spec.h
         })
 
-        // Outer chocolate glaze shell along the curved exterior
         const shellGeo = new THREE.CylinderGeometry(
           radius + 0.012,
           radius + 0.012,
@@ -434,7 +584,6 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
         stageGroup.add(shell)
         disposables.push(shellGeo, shellMat)
       } else if (mode === 'scene3') {
-        // Sculpted Two-Tier Cocoa Buttercream Celebration Cake + Gold Bands
         const butterBump = createButtercreamTexture()
         disposables.push(butterBump)
 
@@ -514,7 +663,6 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           slateMat
         )
       } else {
-        // Section 4 Reveal: Pure floating-point WebGL smooth radial studio halo (zero 8-bit banding!)
         const haloGeo = new THREE.PlaneGeometry(16, 10)
         const haloMat = new THREE.ShaderMaterial({
           transparent: true,
@@ -542,7 +690,6 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
               vec3 bg = vec3(0.0706, 0.0510, 0.0392);
               vec3 gold = vec3(0.8314, 0.6078, 0.3294);
               vec3 col = bg + gold * bloom * 0.48;
-              // Micro triangular dither eliminates 8-bit gradient banding completely
               float dither = (hash(gl_FragCoord.xy) - 0.5) / 255.0;
               gl_FragColor = vec4(col + dither, 1.0);
             }
@@ -554,21 +701,39 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
         disposables.push(haloGeo, haloMat)
       }
 
+      const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
+      const smooth = (e0: number, e1: number, x: number) => {
+        const t = clamp01((x - e0) / (e1 - e0))
+        return t * t * (3 - 2 * t)
+      }
+
       const renderFrame = () => {
         const p = progressRef.current
+        const ent = entranceRef.current
         const ease = 0.5 - 0.5 * Math.cos(Math.PI * p)
 
-        if (mode === 'hero') {
-          camera.position.set(
-            (ease - 0.5) * 0.45,
-            1.42 - ease * 0.36,
-            4.55 - ease * 0.72
-          )
-          camera.lookAt(0, 0.05, 0)
-          stageGroup.rotation.y = -0.35 + ease * 0.65
-          keyLight.position.set(-3.2 + ease * 2.0, 5.2, 3.8)
+        if (mode === 'hero' && heroBoxRoot && heroLidPivot && heroCakeGroup) {
+          // 1. Box descends top-to-down on page load AND glides down onto petals with scroll
+          const dropY = (1 - ent) * 2.25 + (1 - smooth(0.0, 0.35, p)) * 0.55 - smooth(0.0, 0.35, p) * 0.14
+          heroBoxRoot.position.y = dropY
+          heroBoxRoot.rotation.y = -0.44 + ease * 0.24
+          heroBoxRoot.rotation.x = 0.14 * (1 - smooth(0.15, 0.7, p))
+
+          // 2. Lid hinges open smoothly backward/upward as you scroll (0.16 -> 0.78)
+          const openProg = smooth(0.16, 0.78, p)
+          heroLidPivot.rotation.x = -openProg * Math.PI * 0.62
+
+          // 3. Chocolate & caramel cake inside rises up into the warm spotlight
+          const cakeRise = smooth(0.36, 0.92, p)
+          heroCakeGroup.position.y = -0.08 + cakeRise * 0.38
+          heroCakeGroup.rotation.y = cakeRise * 0.45
+          if (heroCakeSpot) {
+            heroCakeSpot.intensity = openProg * 28
+          }
+
+          camera.position.set(0, 2.35 - ease * 0.35, 5.55 - ease * 0.95)
+          camera.lookAt(0, 0.05 + cakeRise * 0.12, 0)
         } else if (mode === 'scene2') {
-          // Crisp macro view showcasing the 5 sponge/ganache/cream layers
           camera.position.set(
             1.65 - ease * 0.65,
             0.35 - ease * 0.18,
@@ -623,7 +788,7 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           container.removeChild(renderer.domElement)
         }
       }
-    }, [mode])
+    }, [mode, transparent])
 
     return (
       <div

@@ -26,6 +26,7 @@ export interface BrandConfig {
   }
   assets: {
     heroPhoto: string
+    petalsBackdrop: string
     productCutout: string
     sequences: Record<'hero' | 'scene2' | 'scene3' | 'reveal', SceneSequenceConfig>
   }
@@ -91,6 +92,7 @@ export const BRAND: BrandConfig = {
   },
   assets: {
     heroPhoto: './assets/krish-box-hero-hq.jpg',
+    petalsBackdrop: './assets/krish-petals-bg.jpg',
     productCutout: './assets/product-cutout.png',
     sequences: {
       hero: {

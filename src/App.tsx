@@ -49,6 +49,7 @@ export function App() {
   const scrollVelocityRef = useRef(0)
 
   const heroBgRef = useRef<HTMLDivElement | null>(null)
+  const heroBoxRef = useRef<CakeStageHandle | null>(null)
   const scene2SeqRef = useRef<CakeStageHandle | null>(null)
   const scene3SeqRef = useRef<CakeStageHandle | null>(null)
   const revealSeqRef = useRef<CakeStageHandle | null>(null)
@@ -78,11 +79,12 @@ export function App() {
       progressBarRef.current.style.transform = `scaleX(${p})`
     }
 
-    // 1. Frame sequence & Hero photo scrubbing
-    const heroProg = segment(p, 0.0, 0.25)
+    // 1. Hero 3D box drop + lid open + cake reveal, and downstream 3D scenes
+    const heroProg = segment(p, 0.0, 0.22)
+    heroBoxRef.current?.setProgress(heroProg)
     if (heroBgRef.current) {
-      const heroScale = lerp(1.02, 1.15, heroProg)
-      const heroShiftY = lerp(0, -3, heroProg)
+      const heroScale = lerp(1.0, 1.1, heroProg)
+      const heroShiftY = lerp(0, -2, heroProg)
       heroBgRef.current.style.transform = `translate3d(0, ${heroShiftY}%, 0) scale(${heroScale})`
     }
     scene2SeqRef.current?.setProgress(segment(p, 0.22, 0.52))
@@ -266,7 +268,20 @@ export function App() {
     }
     window.addEventListener('resize', onResize)
 
+    // Smooth top-to-down entrance glide for the 3D Krish Bakery box on initial load
+    const introState = { t: 0 }
+    heroBoxRef.current?.setEntrance?.(0)
+    const introTween = gsap.to(introState, {
+      t: 1,
+      duration: 1.25,
+      ease: 'power3.out',
+      onUpdate: () => {
+        heroBoxRef.current?.setEntrance?.(introState.t)
+      },
+    })
+
     return () => {
+      introTween.kill()
       window.removeEventListener('resize', onResize)
       trigger?.kill()
       gsap.ticker.remove(tick)
@@ -351,22 +366,27 @@ export function App() {
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden will-change-transform"
             >
               <div className="absolute inset-0 overflow-hidden bg-[#120D0A]">
-                {/* Full-bleed 16:9 high-quality Krish Bakery box & flower bed background */}
+                {/* Full-bleed marigold & rose petal backdrop */}
                 <div
                   ref={heroBgRef}
                   className="h-full w-full will-change-transform"
-                  style={{ transform: 'scale(1.02)' }}
+                  style={{ transform: 'scale(1.0)' }}
                 >
                   <img
-                    src={BRAND.assets.heroPhoto}
-                    alt="Krish Bakery and Sweets celebration box"
-                    className="h-full w-full object-cover object-[50%_36%] brightness-[0.92] contrast-[1.06] saturate-[1.04]"
+                    src={BRAND.assets.petalsBackdrop}
+                    alt="Marigold and rose petal bed"
+                    className="h-full w-full object-cover object-center brightness-[0.88] contrast-[1.06]"
                   />
                 </div>
 
+                {/* 3D articulated Krish Bakery box descending from top, opening its lid & revealing the cake */}
+                <div className="pointer-events-none absolute inset-0 z-10 pb-10 sm:pb-6">
+                  <CakeStageCanvas ref={heroBoxRef} mode="hero" transparent />
+                </div>
+
                 {/* Top & bottom dark scrims for crisp navbar and headline contrast */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#120D0A]/90 via-[#120D0A]/40 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#120D0A] from-15% via-[#120D0A]/85 via-55% to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#120D0A]/90 via-[#120D0A]/40 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[56%] bg-gradient-to-t from-[#120D0A] from-15% via-[#120D0A]/85 via-55% to-transparent" />
               </div>
 
               <div
