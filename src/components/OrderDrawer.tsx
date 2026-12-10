@@ -77,12 +77,12 @@ export function OrderDrawer({
 
       <aside
         data-lenis-prevent
-        className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#D49B54]/20 bg-[#120D0A]/95 p-5 text-[#F6F0E4] shadow-2xl backdrop-blur-xl sm:p-8"
+        className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#F2B857]/20 bg-[#1A0B1E]/95 p-5 text-[#FDF8F2] shadow-2xl backdrop-blur-xl sm:p-8"
       >
         <div>
-          <div className="flex items-center justify-between border-b border-[#F6F0E4]/10 pb-5">
+          <div className="flex items-center justify-between border-b border-[#FDF8F2]/10 pb-5">
             <div>
-              <p className="text-[11px] tracking-[0.24em] text-[#D49B54] uppercase">
+              <p className="text-[11px] tracking-[0.24em] text-[#F2B857] uppercase">
                 Fresh Bakery Order
               </p>
               <h2
@@ -96,7 +96,7 @@ export function OrderDrawer({
             <button
               type="button"
               onClick={handleResetAndClose}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6F0E4]/15 text-[#F6F0E4]/75 transition hover:border-[#D49B54]/60 hover:text-[#F6F0E4]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FDF8F2]/15 text-[#FDF8F2]/75 transition hover:border-[#F2B857]/60 hover:text-[#FDF8F2]"
               aria-label="Close"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -111,8 +111,8 @@ export function OrderDrawer({
           </div>
 
           {submitted ? (
-            <div className="mt-10 space-y-5 border border-[#D49B54]/30 bg-[#D49B54]/5 p-6">
-              <p className="text-[11px] tracking-[0.24em] text-[#D49B54] uppercase">
+            <div className="mt-10 space-y-5 border border-[#F2B857]/30 bg-[#F2B857]/5 p-6">
+              <p className="text-[11px] tracking-[0.24em] text-[#F2B857] uppercase">
                 Bakery Order Confirmed
               </p>
               <h3
@@ -121,30 +121,30 @@ export function OrderDrawer({
               >
                 Fresh from our kitchen at {pickupSlot}.
               </h3>
-              <p className="text-sm leading-relaxed text-[#F6F0E4]/75">
+              <p className="text-sm leading-relaxed text-[#FDF8F2]/75">
                 Krish Bakery has reserved{' '}
                 {hasBasket ? (
-                  <span className="text-[#F6F0E4]">
+                  <span className="text-[#FDF8F2]">
                     {basketItems.reduce((a, b) => a + b.qty, 0)} bakery items (
                     {BRAND.currencySymbol}
                     {formattedTotal})
                   </span>
                 ) : (
-                  <span className="text-[#F6F0E4]">
+                  <span className="text-[#FDF8F2]">
                     {quantity} ×{' '}
                     {selection === 'tiered'
                       ? 'Two-Tier Celebration Cake (2 kg)'
                       : 'Signature Chocolate Truffle Cake (1 kg)'}
                   </span>
                 )}{' '}
-                for your <span className="text-[#F6F0E4]">{pickupSlot}</span> batch.
+                for your <span className="text-[#FDF8F2]">{pickupSlot}</span> batch.
                 Order details have been sent to{' '}
-                <span className="text-[#D49B54]">{email}</span>.
+                <span className="text-[#F2B857]">{email}</span>.
               </p>
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="mt-2 w-full border border-[#D49B54]/60 bg-[#D49B54] px-6 py-3.5 text-xs font-semibold tracking-[0.22em] text-[#120D0A] uppercase transition hover:bg-[#e1ae6d]"
+                className="mt-2 w-full border border-[#F2B857]/60 bg-[#F2B857] px-6 py-3.5 text-xs font-semibold tracking-[0.22em] text-[#1A0B1E] uppercase transition hover:bg-[#f6c675]"
               >
                 Back to bakery
               </button>
@@ -154,7 +154,7 @@ export function OrderDrawer({
               {hasBasket ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] tracking-[0.22em] text-[#D49B54] uppercase">
+                    <span className="text-[11px] tracking-[0.22em] text-[#F2B857] uppercase">
                       Your Bakery Basket
                     </span>
                     <button
@@ -163,7 +163,7 @@ export function OrderDrawer({
                         onClose()
                         onOpenProducts()
                       }}
-                      className="text-[11px] tracking-[0.18em] text-[#F6F0E4]/75 uppercase underline underline-offset-4 hover:text-[#D49B54]"
+                      className="text-[11px] tracking-[0.18em] text-[#FDF8F2]/75 uppercase underline underline-offset-4 hover:text-[#F2B857]"
                     >
                       + Add More Items
                     </button>
@@ -173,25 +173,25 @@ export function OrderDrawer({
                     {basketItems.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-3 border border-[#F6F0E4]/12 bg-[#F6F0E4]/[0.02] p-2.5"
+                        className="flex items-center justify-between gap-3 border border-[#FDF8F2]/12 bg-[#FDF8F2]/[0.02] p-2.5"
                       >
-                        <div className="h-12 w-16 shrink-0 overflow-hidden bg-[#16100C]">
+                        <div className="h-12 w-16 shrink-0 overflow-hidden bg-[#1A0B1E]">
                           <ProductThumbnail product={item} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-medium text-[#F6F0E4]">
+                          <p className="truncate text-xs font-medium text-[#FDF8F2]">
                             {item.name}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-[#F6F0E4]/55">
+                          <p className="mt-0.5 text-[11px] text-[#FDF8F2]/55">
                             {BRAND.currencySymbol}
                             {item.priceInr.toLocaleString('en-IN')} · {item.portion}
                           </p>
                         </div>
-                        <div className="flex items-center gap-2 border border-[#F6F0E4]/15 px-2 py-1">
+                        <div className="flex items-center gap-2 border border-[#FDF8F2]/15 px-2 py-1">
                           <button
                             type="button"
                             onClick={() => onUpdateCart(item.id, -1)}
-                            className="text-xs hover:text-[#D49B54]"
+                            className="text-xs hover:text-[#F2B857]"
                             aria-label={`Remove ${item.name}`}
                           >
                             −
@@ -202,7 +202,7 @@ export function OrderDrawer({
                           <button
                             type="button"
                             onClick={() => onUpdateCart(item.id, 1)}
-                            className="text-xs hover:text-[#D49B54]"
+                            className="text-xs hover:text-[#F2B857]"
                             aria-label={`Add ${item.name}`}
                           >
                             +
@@ -214,7 +214,7 @@ export function OrderDrawer({
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center gap-4 border border-[#F6F0E4]/10 bg-[#F6F0E4]/[0.02] p-4">
+                  <div className="flex items-center gap-4 border border-[#FDF8F2]/10 bg-[#FDF8F2]/[0.02] p-4">
                     <div className="flex h-20 w-16 shrink-0 items-center justify-center bg-black/50 p-1.5">
                       <img
                         src={BRAND.assets.productCutout}
@@ -223,7 +223,7 @@ export function OrderDrawer({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] tracking-[0.2em] text-[#D49B54] uppercase">
+                      <p className="text-[11px] tracking-[0.2em] text-[#F2B857] uppercase">
                         {BRAND.edition}
                       </p>
                       <p
@@ -234,7 +234,7 @@ export function OrderDrawer({
                           ? 'Two-Tier Celebration Cake'
                           : BRAND.productName}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#F6F0E4]/55">
+                      <p className="mt-0.5 text-xs text-[#FDF8F2]/55">
                         {selection === 'tiered'
                           ? '2 kg Tiered Cake + Gift Tin + Gold Ribbon'
                           : BRAND.volume}
@@ -245,7 +245,7 @@ export function OrderDrawer({
                   {/* Cake Selection */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="block text-[11px] tracking-[0.22em] text-[#F6F0E4]/60 uppercase">
+                      <span className="block text-[11px] tracking-[0.22em] text-[#FDF8F2]/60 uppercase">
                         Select Cake Size
                       </span>
                       <button
@@ -254,7 +254,7 @@ export function OrderDrawer({
                           onClose()
                           onOpenProducts()
                         }}
-                        className="text-[10px] tracking-[0.18em] text-[#D49B54] uppercase underline underline-offset-4"
+                        className="text-[10px] tracking-[0.18em] text-[#F2B857] uppercase underline underline-offset-4"
                       >
                         Browse Puffs, Snacks & More
                       </button>
@@ -265,14 +265,14 @@ export function OrderDrawer({
                         onClick={() => setSelection('truffle')}
                         className={`border p-3.5 text-left transition ${
                           selection === 'truffle'
-                            ? 'border-[#D49B54] bg-[#D49B54]/10'
-                            : 'border-[#F6F0E4]/12 hover:border-[#F6F0E4]/30'
+                            ? 'border-[#F2B857] bg-[#F2B857]/10'
+                            : 'border-[#FDF8F2]/12 hover:border-[#FDF8F2]/30'
                         }`}
                       >
                         <div className="text-xs font-medium tracking-wider uppercase">
                           Truffle Cake
                         </div>
-                        <div className="mt-1 text-xs text-[#F6F0E4]/60">
+                        <div className="mt-1 text-xs text-[#FDF8F2]/60">
                           {BRAND.currencySymbol}
                           {BRAND.priceInr.toLocaleString('en-IN')} · 1 kg
                         </div>
@@ -282,14 +282,14 @@ export function OrderDrawer({
                         onClick={() => setSelection('tiered')}
                         className={`border p-3.5 text-left transition ${
                           selection === 'tiered'
-                            ? 'border-[#D49B54] bg-[#D49B54]/10'
-                            : 'border-[#F6F0E4]/12 hover:border-[#F6F0E4]/30'
+                            ? 'border-[#F2B857] bg-[#F2B857]/10'
+                            : 'border-[#FDF8F2]/12 hover:border-[#FDF8F2]/30'
                         }`}
                       >
                         <div className="text-xs font-medium tracking-wider uppercase">
                           Tiered Cake
                         </div>
-                        <div className="mt-1 text-xs text-[#F6F0E4]/60">
+                        <div className="mt-1 text-xs text-[#FDF8F2]/60">
                           {BRAND.currencySymbol}
                           {(BRAND.priceInr + 1000).toLocaleString('en-IN')} · 2 kg
                         </div>
@@ -298,15 +298,15 @@ export function OrderDrawer({
                   </div>
 
                   {/* Quantity */}
-                  <div className="flex items-center justify-between border-y border-[#F6F0E4]/10 py-4">
-                    <span className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/60 uppercase">
+                  <div className="flex items-center justify-between border-y border-[#FDF8F2]/10 py-4">
+                    <span className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/60 uppercase">
                       Quantity
                     </span>
                     <div className="flex items-center gap-4">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="flex h-8 w-8 items-center justify-center border border-[#F6F0E4]/20 text-sm transition hover:border-[#D49B54]"
+                        className="flex h-8 w-8 items-center justify-center border border-[#FDF8F2]/20 text-sm transition hover:border-[#F2B857]"
                         aria-label="Decrease quantity"
                       >
                         −
@@ -317,7 +317,7 @@ export function OrderDrawer({
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.min(8, q + 1))}
-                        className="flex h-8 w-8 items-center justify-center border border-[#F6F0E4]/20 text-sm transition hover:border-[#D49B54]"
+                        className="flex h-8 w-8 items-center justify-center border border-[#FDF8F2]/20 text-sm transition hover:border-[#F2B857]"
                         aria-label="Increase quantity"
                       >
                         +
@@ -329,7 +329,7 @@ export function OrderDrawer({
 
               {/* Pickup Window */}
               <div className="space-y-2.5">
-                <span className="block text-[11px] tracking-[0.22em] text-[#F6F0E4]/60 uppercase">
+                <span className="block text-[11px] tracking-[0.22em] text-[#FDF8F2]/60 uppercase">
                   Pickup / Delivery Slot
                 </span>
                 <div className="grid grid-cols-4 gap-2">
@@ -340,8 +340,8 @@ export function OrderDrawer({
                       onClick={() => setPickupSlot(slot)}
                       className={`border py-2 text-[11px] tracking-wider uppercase transition ${
                         pickupSlot === slot
-                          ? 'border-[#D49B54] bg-[#D49B54]/15 text-[#F6F0E4]'
-                          : 'border-[#F6F0E4]/12 text-[#F6F0E4]/60 hover:border-[#F6F0E4]/30'
+                          ? 'border-[#F2B857] bg-[#F2B857]/15 text-[#FDF8F2]'
+                          : 'border-[#FDF8F2]/12 text-[#FDF8F2]/60 hover:border-[#FDF8F2]/30'
                       }`}
                     >
                       {slot}
@@ -354,7 +354,7 @@ export function OrderDrawer({
               <div className="space-y-2">
                 <label
                   htmlFor="bakery-order-email"
-                  className="block text-[11px] tracking-[0.22em] text-[#F6F0E4]/60 uppercase"
+                  className="block text-[11px] tracking-[0.22em] text-[#FDF8F2]/60 uppercase"
                 >
                   Email for Order Confirmation
                 </label>
@@ -365,16 +365,16 @@ export function OrderDrawer({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="w-full border border-[#F6F0E4]/15 bg-[#F6F0E4]/[0.03] px-4 py-3 text-sm text-[#F6F0E4] placeholder-[#F6F0E4]/30 outline-none transition focus:border-[#D49B54]"
+                  className="w-full border border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.03] px-4 py-3 text-sm text-[#FDF8F2] placeholder-[#FDF8F2]/30 outline-none transition focus:border-[#F2B857]"
                 />
               </div>
 
               <div className="flex items-baseline justify-between pt-1">
-                <span className="text-xs tracking-[0.2em] text-[#F6F0E4]/60 uppercase">
+                <span className="text-xs tracking-[0.2em] text-[#FDF8F2]/60 uppercase">
                   Total
                 </span>
                 <span
-                  className="font-display text-3xl text-[#D49B54]"
+                  className="font-display text-3xl text-[#F2B857]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {BRAND.currencySymbol}
@@ -384,7 +384,7 @@ export function OrderDrawer({
 
               <button
                 type="submit"
-                className="w-full bg-[#D49B54] px-6 py-4 text-xs font-semibold tracking-[0.24em] text-[#120D0A] uppercase transition hover:bg-[#e1ae6d]"
+                className="w-full bg-[#F2B857] px-6 py-4 text-xs font-semibold tracking-[0.24em] text-[#1A0B1E] uppercase transition hover:bg-[#f6c675]"
               >
                 Place Bakery Order
               </button>
@@ -392,7 +392,7 @@ export function OrderDrawer({
           )}
         </div>
 
-        <p className="mt-6 border-t border-[#F6F0E4]/10 pt-4 text-[11px] leading-relaxed text-[#F6F0E4]/45">
+        <p className="mt-6 border-t border-[#FDF8F2]/10 pt-4 text-[11px] leading-relaxed text-[#FDF8F2]/45">
           Baked fresh daily at Krish Bakery using pure cream and dark chocolate.
           Same-day store pickup or local delivery available.
         </p>

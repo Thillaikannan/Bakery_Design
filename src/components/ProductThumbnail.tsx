@@ -25,7 +25,7 @@ export function ProductThumbnail({ product, className = '' }: ProductThumbnailPr
   if (!src) {
     return (
       <div
-        className={`h-full w-full animate-pulse bg-gradient-to-br from-[#231811] to-[#120D0A] ${className}`}
+        className={`h-full w-full animate-pulse bg-gradient-to-br from-[#27112C] to-[#1A0B1E] ${className}`}
       />
     )
   }

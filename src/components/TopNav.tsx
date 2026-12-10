@@ -23,17 +23,17 @@ export function TopNav({
         <button
           type="button"
           onClick={() => onNavigate(0)}
-          className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#F6F0E4]/10 bg-[#120D0A]/70 px-3.5 py-1.5 text-left backdrop-blur-md transition-opacity hover:opacity-85 sm:px-4 sm:py-2"
+          className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#F2B857]/25 bg-[#1A0B1E]/80 px-3.5 py-1.5 text-left backdrop-blur-md transition-opacity hover:opacity-85 sm:px-4 sm:py-2"
         >
-          <KrishLogoMark className="h-7 w-7 text-[#D49B54] sm:h-8 sm:w-8" />
+          <KrishLogoMark className="h-7 w-7 text-[#F2B857] sm:h-8 sm:w-8" />
           <div className="flex flex-col leading-none">
             <span
-              className="font-display text-xl tracking-[0.16em] text-[#F6F0E4] uppercase sm:text-2xl"
+              className="font-display text-xl tracking-[0.16em] text-[#FDF8F2] uppercase sm:text-2xl"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               KRISH
             </span>
-            <span className="text-[8px] tracking-[0.22em] text-[#D49B54] uppercase sm:text-[9px]">
+            <span className="text-[8px] tracking-[0.22em] text-[#F2B857] uppercase sm:text-[9px]">
               Bakery & Sweets
             </span>
           </div>
@@ -41,7 +41,7 @@ export function TopNav({
 
         <nav
           aria-label="Bakery navigation"
-          className="pointer-events-auto hidden items-center gap-6 rounded-full border border-[#F6F0E4]/10 bg-[#120D0A]/65 px-6 py-2.5 backdrop-blur-md lg:flex"
+          className="pointer-events-auto hidden items-center gap-6 rounded-full border border-[#FDF8F2]/15 bg-[#1A0B1E]/75 px-6 py-2.5 backdrop-blur-md lg:flex"
         >
           {CHAPTERS.map((label, idx) => {
             const isActive = activeChapter === idx
@@ -52,8 +52,8 @@ export function TopNav({
                 onClick={() => onNavigate(idx)}
                 className={`text-[11px] tracking-[0.2em] uppercase transition ${
                   isActive
-                    ? 'text-[#D49B54]'
-                    : 'text-[#F6F0E4]/60 hover:text-[#F6F0E4]'
+                    ? 'text-[#F2B857]'
+                    : 'text-[#FDF8F2]/65 hover:text-[#FDF8F2]'
                 }`}
               >
                 {label}
@@ -61,16 +61,16 @@ export function TopNav({
             )
           })}
 
-          <span className="h-3.5 w-px bg-[#F6F0E4]/15" aria-hidden="true" />
+          <span className="h-3.5 w-px bg-[#FDF8F2]/15" aria-hidden="true" />
 
           <button
             type="button"
             onClick={onProductsClick}
-            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-[#F6F0E4] uppercase transition hover:text-[#D49B54]"
+            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-[#FDF8F2] uppercase transition hover:text-[#F2B857]"
           >
             <span>Products</span>
             {cartCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D49B54] px-1 text-[9px] font-semibold text-[#120D0A]">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2B857] px-1 text-[9px] font-semibold text-[#1A0B1E]">
                 {cartCount}
               </span>
             )}
@@ -81,11 +81,11 @@ export function TopNav({
           <button
             type="button"
             onClick={onProductsClick}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F0E4]/25 bg-[#120D0A]/70 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] text-[#F6F0E4] uppercase backdrop-blur-md transition hover:border-[#D49B54] hover:text-[#D49B54] lg:hidden sm:px-4 sm:py-2.5 sm:text-[11px]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#FDF8F2]/25 bg-[#1A0B1E]/75 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] text-[#FDF8F2] uppercase backdrop-blur-md transition hover:border-[#F2B857] hover:text-[#F2B857] lg:hidden sm:px-4 sm:py-2.5 sm:text-[11px]"
           >
             <span>Products</span>
             {cartCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D49B54] px-1 text-[9px] font-semibold text-[#120D0A]">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2B857] px-1 text-[9px] font-semibold text-[#1A0B1E]">
                 {cartCount}
               </span>
             )}
@@ -94,7 +94,7 @@ export function TopNav({
           <button
             type="button"
             onClick={onOrderClick}
-            className="rounded-full border border-[#D49B54]/60 bg-[#120D0A]/65 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] text-[#F6F0E4] uppercase backdrop-blur-md transition hover:border-[#D49B54] hover:bg-[#D49B54] hover:text-[#120D0A] sm:px-5 sm:py-2.5 sm:text-[11px]"
+            className="rounded-full border border-[#F2B857]/65 bg-[#1A0B1E]/75 px-3.5 py-2 text-[10px] font-medium tracking-[0.18em] text-[#FDF8F2] uppercase backdrop-blur-md transition hover:border-[#F2B857] hover:bg-[#F2B857] hover:text-[#1A0B1E] sm:px-5 sm:py-2.5 sm:text-[11px]"
           >
             Order now
           </button>
@@ -111,7 +111,7 @@ export function TopNav({
             <div key={label} className="flex items-center gap-2.5">
               <span
                 className={`h-px transition-all duration-300 ${
-                  isActive ? 'w-6 bg-[#D49B54]' : 'w-2.5 bg-[#F6F0E4]/25'
+                  isActive ? 'w-6 bg-[#F2B857]' : 'w-2.5 bg-[#FDF8F2]/25'
                 }`}
               />
             </div>

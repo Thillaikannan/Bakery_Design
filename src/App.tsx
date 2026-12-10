@@ -41,6 +41,7 @@ export function App() {
   const [productsOpen, setProductsOpen] = useState(false)
   const [cart, setCart] = useState<Record<string, number>>({})
   const [activeChapter, setActiveChapter] = useState(0)
+  const [readyDownstream, setReadyDownstream] = useState(false)
 
   const trackRef = useRef<HTMLDivElement | null>(null)
   const lenisRef = useRef<Lenis | null>(null)
@@ -268,12 +269,17 @@ export function App() {
     }
     window.addEventListener('resize', onResize)
 
+    // Defer downstream WebGL scene mounts until after Hero first paint for instant load
+    const readyTimer = window.setTimeout(() => {
+      setReadyDownstream(true)
+    }, 60)
+
     // Smooth top-to-down entrance glide for the 3D Krish Bakery box on initial load
     const introState = { t: 0 }
     heroBoxRef.current?.setEntrance?.(0)
     const introTween = gsap.to(introState, {
       t: 1,
-      duration: 1.25,
+      duration: 0.75,
       ease: 'power3.out',
       onUpdate: () => {
         heroBoxRef.current?.setEntrance?.(introState.t)
@@ -281,6 +287,7 @@ export function App() {
     })
 
     return () => {
+      window.clearTimeout(readyTimer)
       introTween.kill()
       window.removeEventListener('resize', onResize)
       trigger?.kill()
@@ -326,7 +333,7 @@ export function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-[#120D0A] text-[#F6F0E4]">
+    <div className="relative min-h-screen bg-[#1A0B1E] text-[#FDF8F2]">
       <TopNav
         activeChapter={activeChapter}
         cartCount={cartCount}
@@ -342,7 +349,7 @@ export function App() {
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-[#D49B54] will-change-transform"
+          className="h-full w-full origin-left bg-[#F2B857] will-change-transform"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
@@ -358,14 +365,14 @@ export function App() {
 
       <main>
         <div ref={trackRef} className="relative h-[640vh]">
-          <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#120D0A]">
+          <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#1A0B1E]">
             {/* SECTION 1: HERO (Flour Dust & Honey Drizzle + Headline + Order Now) */}
             <section
               ref={heroSlideRef}
               id="hero"
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden will-change-transform"
             >
-              <div className="absolute inset-0 overflow-hidden bg-[#120D0A]">
+              <div className="absolute inset-0 overflow-hidden bg-[#1A0B1E]">
                 {/* Full-bleed marigold & rose petal backdrop */}
                 <div
                   ref={heroBgRef}
@@ -375,6 +382,8 @@ export function App() {
                   <img
                     src={BRAND.assets.petalsBackdrop}
                     alt="Marigold and rose petal bed"
+                    fetchPriority="high"
+                    decoding="sync"
                     className="h-full w-full object-cover object-center brightness-[0.88] contrast-[1.06]"
                   />
                 </div>
@@ -385,8 +394,8 @@ export function App() {
                 </div>
 
                 {/* Top & bottom dark scrims for crisp navbar and headline contrast */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#120D0A]/90 via-[#120D0A]/40 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[56%] bg-gradient-to-t from-[#120D0A] from-15% via-[#120D0A]/85 via-55% to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#1A0B1E]/90 via-[#1A0B1E]/40 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[56%] bg-gradient-to-t from-[#1A0B1E] from-15% via-[#1A0B1E]/85 via-55% to-transparent" />
               </div>
 
               <div
@@ -396,29 +405,29 @@ export function App() {
                 }`}
               >
                 <div className="max-w-xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-                  <p className="text-[11px] font-medium tracking-[0.28em] text-[#E5AD64] uppercase">
+                  <p className="text-[11px] font-medium tracking-[0.28em] text-[#F2B857] uppercase">
                     {BRAND.hero.eyebrow}
                   </p>
                   <h1
-                    className="mt-3 font-display text-5xl leading-[0.94] font-normal tracking-tight text-[#F6F0E4] sm:text-7xl lg:text-[88px]"
+                    className="mt-3 font-display text-5xl leading-[0.94] font-normal tracking-tight text-[#FDF8F2] sm:text-7xl lg:text-[88px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {BRAND.hero.headlineLine1}
                     <br />
-                    <span className="italic text-[#F6F0E4]">
+                    <span className="italic text-[#FDF8F2]">
                       {BRAND.hero.headlineLine2}
                     </span>
                   </h1>
                 </div>
 
                 <div className="flex max-w-sm flex-col items-start gap-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] md:items-end md:text-right">
-                  <p className="text-xs leading-relaxed text-[#F6F0E4]/90 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#FDF8F2]/90 sm:text-sm">
                     {BRAND.hero.subcopy}
                   </p>
                   <button
                     type="button"
                     onClick={() => setOrderOpen(true)}
-                    className="group inline-flex items-center gap-3 border border-[#D49B54] bg-[#D49B54] px-7 py-3.5 text-xs font-semibold tracking-[0.24em] text-[#120D0A] uppercase transition hover:bg-[#e1ae6d]"
+                    className="group inline-flex items-center gap-3 border border-[#F2B857] bg-[#F2B857] px-7 py-3.5 text-xs font-semibold tracking-[0.24em] text-[#1A0B1E] uppercase transition hover:bg-[#f6c675]"
                   >
                     <span>{BRAND.hero.ctaLabel}</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -431,7 +440,7 @@ export function App() {
               <div
                 ref={scrollHintRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[10px] tracking-[0.28em] text-[#F6F0E4]/50 uppercase sm:flex"
+                className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-[10px] tracking-[0.28em] text-[#FDF8F2]/50 uppercase sm:flex"
               >
                 <span>Scroll to play</span>
               </div>
@@ -445,9 +454,11 @@ export function App() {
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
               <div className="absolute inset-0">
-                <CakeStageCanvas ref={scene2SeqRef} mode="scene2" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0A]/90 via-[#120D0A]/20 to-[#120D0A]/50" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120D0A]/75 via-transparent to-transparent" />
+                {readyDownstream && (
+                  <CakeStageCanvas ref={scene2SeqRef} mode="scene2" />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B1E]/92 via-[#1A0B1E]/20 to-[#1A0B1E]/55" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1A0B1E]/75 via-transparent to-transparent" />
               </div>
 
               <div
@@ -456,23 +467,23 @@ export function App() {
               >
                 <div className="max-w-lg">
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] tracking-[0.26em] text-[#D49B54] uppercase">
+                    <span className="text-[11px] tracking-[0.26em] text-[#F2B857] uppercase">
                       {BRAND.scene2.chapter}
                     </span>
-                    <span className="h-px w-8 bg-[#D49B54]/45" />
-                    <span className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/65 uppercase">
+                    <span className="h-px w-8 bg-[#F2B857]/45" />
+                    <span className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/65 uppercase">
                       {BRAND.scene2.eyebrow}
                     </span>
                   </div>
 
                   <h2
-                    className="mt-4 font-display text-4xl leading-[0.98] font-light text-[#F6F0E4] sm:text-6xl lg:text-7xl"
+                    className="mt-4 font-display text-4xl leading-[0.98] font-light text-[#FDF8F2] sm:text-6xl lg:text-7xl"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {BRAND.scene2.headline}
                   </h2>
 
-                  <p className="mt-4 text-xs leading-relaxed text-[#F6F0E4]/80 sm:text-sm">
+                  <p className="mt-4 text-xs leading-relaxed text-[#FDF8F2]/80 sm:text-sm">
                     {BRAND.scene2.subcopy}
                   </p>
 
@@ -480,7 +491,7 @@ export function App() {
                     {BRAND.scene2.notes.map((note) => (
                       <span
                         key={note}
-                        className="border border-[#F6F0E4]/15 bg-[#120D0A]/65 px-3 py-1.5 text-[10px] tracking-[0.2em] text-[#F6F0E4]/85 uppercase backdrop-blur-sm"
+                        className="border border-[#FDF8F2]/15 bg-[#1A0B1E]/65 px-3 py-1.5 text-[10px] tracking-[0.2em] text-[#FDF8F2]/85 uppercase backdrop-blur-sm"
                       >
                         {note}
                       </span>
@@ -498,9 +509,11 @@ export function App() {
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
               <div className="absolute inset-0">
-                <CakeStageCanvas ref={scene3SeqRef} mode="scene3" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0A]/90 via-[#120D0A]/25 to-[#120D0A]/55" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#120D0A]/80 via-transparent to-transparent" />
+                {readyDownstream && (
+                  <CakeStageCanvas ref={scene3SeqRef} mode="scene3" />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B1E]/92 via-[#1A0B1E]/25 to-[#1A0B1E]/55" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#1A0B1E]/80 via-transparent to-transparent" />
               </div>
 
               <div
@@ -509,36 +522,36 @@ export function App() {
               >
                 <div className="max-w-lg text-left md:text-right">
                   <div className="flex items-center gap-3 md:justify-end">
-                    <span className="text-[11px] tracking-[0.26em] text-[#D49B54] uppercase">
+                    <span className="text-[11px] tracking-[0.26em] text-[#F2B857] uppercase">
                       {BRAND.scene3.chapter}
                     </span>
-                    <span className="h-px w-8 bg-[#D49B54]/45" />
-                    <span className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/65 uppercase">
+                    <span className="h-px w-8 bg-[#F2B857]/45" />
+                    <span className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/65 uppercase">
                       {BRAND.scene3.eyebrow}
                     </span>
                   </div>
 
                   <h2
-                    className="mt-4 font-display text-4xl leading-[0.98] font-light text-[#F6F0E4] sm:text-6xl lg:text-7xl"
+                    className="mt-4 font-display text-4xl leading-[0.98] font-light text-[#FDF8F2] sm:text-6xl lg:text-7xl"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {BRAND.scene3.headline}
                   </h2>
 
-                  <p className="mt-4 text-xs leading-relaxed text-[#F6F0E4]/80 sm:text-sm">
+                  <p className="mt-4 text-xs leading-relaxed text-[#FDF8F2]/80 sm:text-sm">
                     {BRAND.scene3.subcopy}
                   </p>
 
-                  <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#F6F0E4]/15 pt-5">
+                  <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#FDF8F2]/15 pt-5">
                     {BRAND.scene3.metrics.map((metric) => (
                       <div key={metric.label}>
                         <div
-                          className="font-display text-2xl text-[#D49B54] sm:text-3xl"
+                          className="font-display text-2xl text-[#F2B857] sm:text-3xl"
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {metric.value}
                         </div>
-                        <div className="mt-1 text-[10px] tracking-[0.18em] text-[#F6F0E4]/60 uppercase">
+                        <div className="mt-1 text-[10px] tracking-[0.18em] text-[#FDF8F2]/60 uppercase">
                           {metric.label}
                         </div>
                       </div>
@@ -556,8 +569,10 @@ export function App() {
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
               <div className="absolute inset-0">
-                <CakeStageCanvas ref={revealSeqRef} mode="reveal" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120D0A]/55 via-transparent to-[#120D0A]/85" />
+                {readyDownstream && (
+                  <CakeStageCanvas ref={revealSeqRef} mode="reveal" />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A0B1E]/55 via-transparent to-[#1A0B1E]/88" />
               </div>
 
               {/* Giant Stacked Display Headline + K Logo Mark sitting BEHIND the z-20 CarriedProduct Tin */}
@@ -566,28 +581,28 @@ export function App() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pb-16 text-center select-none will-change-transform sm:pb-20"
               >
-                <KrishLogoMark className="mb-2 h-16 w-16 text-[#D49B54]/45 sm:h-24 sm:w-24" />
+                <KrishLogoMark className="mb-2 h-16 w-16 text-[#F2B857]/45 sm:h-24 sm:w-24" />
                 <span
-                  className="font-display text-[20vw] leading-[0.86] font-normal tracking-[0.12em] text-[#F6F0E4]/55 sm:text-[15vw] lg:text-[13vw]"
+                  className="font-display text-[20vw] leading-[0.86] font-normal tracking-[0.12em] text-[#FDF8F2]/55 sm:text-[15vw] lg:text-[13vw]"
                   style={{
                     fontFamily: 'var(--font-display)',
-                    textShadow: '0 8px 64px rgba(18, 13, 10, 0.95)',
+                    textShadow: '0 8px 64px rgba(26, 11, 30, 0.95)',
                   }}
                 >
                   {BRAND.reveal.backdropLine1}
                 </span>
-                <span className="mt-2 text-xs tracking-[0.42em] text-[#D49B54]/85 uppercase sm:text-base">
+                <span className="mt-2 text-xs tracking-[0.42em] text-[#F2B857]/85 uppercase sm:text-base">
                   {BRAND.reveal.backdropLine2}
                 </span>
               </div>
 
               <div className="pointer-events-none relative z-20 mx-auto w-full max-w-7xl px-5 pt-24 sm:px-10 sm:pt-28">
                 <div className="flex items-center justify-center gap-3 text-center">
-                  <span className="text-[11px] tracking-[0.26em] text-[#D49B54] uppercase">
+                  <span className="text-[11px] tracking-[0.26em] text-[#F2B857] uppercase">
                     {BRAND.reveal.chapter}
                   </span>
-                  <span className="h-px w-6 bg-[#D49B54]/45" />
-                  <span className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/75 uppercase">
+                  <span className="h-px w-6 bg-[#F2B857]/45" />
+                  <span className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/75 uppercase">
                     {BRAND.reveal.eyebrow}
                   </span>
                 </div>
@@ -599,7 +614,7 @@ export function App() {
                   activeChapter === 3 ? 'pointer-events-auto' : 'pointer-events-none'
                 }`}
               >
-                <p className="text-[11px] tracking-[0.24em] text-[#F6F0E4]/90 uppercase sm:text-xs">
+                <p className="text-[11px] tracking-[0.24em] text-[#FDF8F2]/90 uppercase sm:text-xs">
                   {BRAND.reveal.productSubtitle}
                 </p>
 
@@ -607,14 +622,14 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setOrderOpen(true)}
-                    className="group inline-flex items-center gap-3 border border-[#D49B54] bg-[#D49B54] px-8 py-3.5 text-xs font-semibold tracking-[0.25em] text-[#120D0A] uppercase transition hover:bg-[#e1ae6d]"
+                    className="group inline-flex items-center gap-3 border border-[#F2B857] bg-[#F2B857] px-8 py-3.5 text-xs font-semibold tracking-[0.25em] text-[#1A0B1E] uppercase transition hover:bg-[#f6c675]"
                   >
                     <span>{BRAND.reveal.ctaLabel}</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
                   </button>
-                  <span className="border border-[#F6F0E4]/20 bg-[#120D0A]/85 px-5 py-3.5 text-xs tracking-[0.18em] text-[#F6F0E4] uppercase backdrop-blur-sm">
+                  <span className="border border-[#FDF8F2]/20 bg-[#1A0B1E]/85 px-5 py-3.5 text-xs tracking-[0.18em] text-[#FDF8F2] uppercase backdrop-blur-sm">
                     {BRAND.currencySymbol}
                     {BRAND.priceInr.toLocaleString('en-IN')} · {BRAND.volume}
                   </span>
@@ -630,31 +645,31 @@ export function App() {
         {/* SECTION 5: SIMPLE FOOTER */}
         <footer
           id="footer"
-          className="relative z-30 border-t border-[#D49B54]/20 bg-[#120D0A] px-5 py-14 text-[#F6F0E4] sm:px-10 sm:py-16"
+          className="relative z-30 border-t border-[#F2B857]/20 bg-[#1A0B1E] px-5 py-14 text-[#FDF8F2] sm:px-10 sm:py-16"
         >
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 md:flex-row md:items-end">
             <div>
               <div className="flex items-center gap-3">
-                <KrishLogoMark className="h-9 w-9 text-[#D49B54]" />
+                <KrishLogoMark className="h-9 w-9 text-[#F2B857]" />
                 <div>
                   <div
-                    className="font-display text-3xl leading-none tracking-[0.14em] text-[#F6F0E4] uppercase sm:text-4xl"
+                    className="font-display text-3xl leading-none tracking-[0.14em] text-[#FDF8F2] uppercase sm:text-4xl"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     KRISH
                   </div>
-                  <div className="mt-1 text-[10px] tracking-[0.26em] text-[#D49B54] uppercase">
+                  <div className="mt-1 text-[10px] tracking-[0.26em] text-[#F2B857] uppercase">
                     Bakery and Sweets
                   </div>
                 </div>
               </div>
-              <p className="mt-3 text-xs tracking-[0.16em] text-[#F6F0E4]/60 uppercase">
+              <p className="mt-3 text-xs tracking-[0.16em] text-[#FDF8F2]/60 uppercase">
                 {BRAND.footer.tagline}
               </p>
-              <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F6F0E4]/75">
+              <p className="mt-3 max-w-md text-xs leading-relaxed text-[#FDF8F2]/75">
                 {BRAND.footer.address}
               </p>
-              <p className="mt-1.5 text-xs text-[#D49B54]">
+              <p className="mt-1.5 text-xs text-[#F2B857]">
                 <a
                   href={`tel:${BRAND.footer.phone.replace(/\s+/g, '')}`}
                   className="hover:underline"
@@ -672,7 +687,7 @@ export function App() {
                     key={link.label}
                     type="button"
                     onClick={() => scrollToChapter(idx + 1)}
-                    className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/65 uppercase transition hover:text-[#D49B54]"
+                    className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/65 uppercase transition hover:text-[#F2B857]"
                   >
                     {link.label}
                   </button>
@@ -680,20 +695,20 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setProductsOpen(true)}
-                  className="text-[11px] tracking-[0.22em] text-[#F6F0E4]/65 uppercase transition hover:text-[#D49B54]"
+                  className="text-[11px] tracking-[0.22em] text-[#FDF8F2]/65 uppercase transition hover:text-[#F2B857]"
                 >
                   Products
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToChapter(0)}
-                  className="text-[11px] tracking-[0.22em] text-[#D49B54] uppercase transition hover:text-[#F6F0E4]"
+                  className="text-[11px] tracking-[0.22em] text-[#F2B857] uppercase transition hover:text-[#FDF8F2]"
                 >
                   Back to top ↑
                 </button>
               </div>
 
-              <div className="flex flex-col gap-1 text-[11px] text-[#F6F0E4]/45 md:items-end">
+              <div className="flex flex-col gap-1 text-[11px] text-[#FDF8F2]/45 md:items-end">
                 <span>{BRAND.footer.hours}</span>
                 <span>{BRAND.footer.copyright}</span>
               </div>

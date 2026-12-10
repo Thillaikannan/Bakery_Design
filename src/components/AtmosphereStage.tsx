@@ -64,8 +64,8 @@ export function AtmosphereStage({
       uScroll: { value: 0 },
       uVelocity: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
-      uColorA: { value: new THREE.Color('#D49B54') },
-      uColorB: { value: new THREE.Color('#F6F0E4') },
+      uColorA: { value: new THREE.Color('#F2B857') },
+      uColorB: { value: new THREE.Color('#D956C2') },
     }
 
     const material = new THREE.ShaderMaterial({

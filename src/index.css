@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-espresso: #120D0A;
-  --color-flour: #F6F0E4;
-  --color-crust: #D49B54;
+  --color-plum: #1A0B1E;
+  --color-ivory: #FDF8F2;
+  --color-marigold: #F2B857;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --brand-bg: #120D0A;
-  --brand-ink: #F6F0E4;
-  --brand-accent: #D49B54;
+  --brand-bg: #1A0B1E;
+  --brand-ink: #FDF8F2;
+  --brand-accent: #F2B857;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
@@ -49,9 +49,8 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Subtle warm flour-dust film grain */
 .film-grain {
-  background-image: radial-gradient(rgba(246, 240, 228, 0.045) 1px, transparent 0);
+  background-image: radial-gradient(rgba(253, 248, 242, 0.04) 1px, transparent 0);
   background-size: 3px 3px;
 }
 
@@ -60,11 +59,11 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #120D0A;
+  background: #1A0B1E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 155, 84, 0.4);
+  background: rgba(242, 184, 87, 0.45);
   border-radius: 9999px;
 }
 

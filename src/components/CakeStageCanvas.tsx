@@ -22,11 +22,11 @@ interface CakeStageCanvasProps {
 function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
   const pmrem = new THREE.PMREMGenerator(renderer)
   const envScene = new THREE.Scene()
-  envScene.background = new THREE.Color('#120D0A')
+  envScene.background = new THREE.Color('#1A0B1E')
 
-  const stripMatWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 1.25) })
-  const stripMatSoft = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.6, 1.35) })
-  const stripMatGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.45, 0.55) })
+  const stripMatWarm = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.95, 1.15) })
+  const stripMatSoft = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.35, 1.85) })
+  const stripMatGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.5, 1.6, 0.65) })
 
   const topBox = new THREE.Mesh(new THREE.PlaneGeometry(8, 5), stripMatWarm)
   topBox.position.set(0, 6, 1)
@@ -52,7 +52,7 @@ function createStudioEnvMap(renderer: THREE.WebGLRenderer): THREE.Texture {
 }
 
 function createSpongeBumpTexture(): THREE.CanvasTexture {
-  const size = 512
+  const size = 256
   const canvas = document.createElement('canvas')
   canvas.width = size
   canvas.height = size
@@ -60,12 +60,12 @@ function createSpongeBumpTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#999999'
   ctx.fillRect(0, 0, size, size)
 
-  for (let i = 0; i < 4200; i++) {
+  for (let i = 0; i < 1600; i++) {
     const x = (Math.sin(i * 12.9898) * 43758.5453) % 1
     const y = (Math.sin(i * 78.233) * 19341.123) % 1
     const px = Math.abs(x) * size
     const py = Math.abs(y) * size
-    const r = 0.7 + (i % 5) * 0.45
+    const r = 0.6 + (i % 4) * 0.4
     const dark = i % 3 === 0
     ctx.fillStyle = dark ? 'rgba(30,30,30,0.55)' : 'rgba(225,225,225,0.28)'
     ctx.beginPath()
@@ -81,7 +81,7 @@ function createSpongeBumpTexture(): THREE.CanvasTexture {
 }
 
 function createButtercreamTexture(): THREE.CanvasTexture {
-  const size = 512
+  const size = 256
   const canvas = document.createElement('canvas')
   canvas.width = size
   canvas.height = size
@@ -214,8 +214,8 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
       const scene = new THREE.Scene()
       if (!transparent) {
-        scene.background = new THREE.Color('#120D0A')
-        scene.fog = new THREE.FogExp2('#120D0A', 0.085)
+        scene.background = new THREE.Color('#1A0B1E')
+        scene.fog = new THREE.FogExp2('#1A0B1E', 0.085)
       }
 
       const envTex = createStudioEnvMap(renderer)
@@ -223,7 +223,7 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40)
 
-      const ambient = new THREE.AmbientLight('#F6F0E4', mode === 'hero' ? 0.72 : 0.42)
+      const ambient = new THREE.AmbientLight('#FDF8F2', mode === 'hero' ? 0.75 : 0.48)
       scene.add(ambient)
 
       const keyLight = new THREE.SpotLight('#FFE8C8', 56, 20, Math.PI / 3.8, 0.55, 1.35)
@@ -233,11 +233,11 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
       keyLight.shadow.bias = -0.0005
       scene.add(keyLight)
 
-      const rimLight = new THREE.PointLight('#D49B54', 32, 14, 1.5)
+      const rimLight = new THREE.PointLight('#D956C2', 32, 14, 1.5)
       rimLight.position.set(3.4, 2.4, -3.2)
       scene.add(rimLight)
 
-      const fillLight = new THREE.DirectionalLight('#F6F0E4', 0.65)
+      const fillLight = new THREE.DirectionalLight('#F2B857', 0.55)
       fillLight.position.set(3.0, 2.2, 4.2)
       scene.add(fillLight)
 
@@ -255,7 +255,7 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
       if (!transparent) {
         const floorGeo = new THREE.PlaneGeometry(24, 24)
         const floorMat = new THREE.MeshStandardMaterial({
-          color: '#120D0A',
+          color: '#1A0B1E',
           roughness: 0.72,
           metalness: 0.08,
         })
@@ -687,9 +687,10 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
               vec2 d = (vUv - vec2(0.5, 0.52)) * vec2(1.45, 1.0);
               float r = length(d);
               float bloom = exp(-r * r * 5.2) * uGlow;
-              vec3 bg = vec3(0.0706, 0.0510, 0.0392);
-              vec3 gold = vec3(0.8314, 0.6078, 0.3294);
-              vec3 col = bg + gold * bloom * 0.48;
+              vec3 bg = vec3(0.1020, 0.0431, 0.1176);
+              vec3 magenta = vec3(0.7600, 0.2500, 0.6800);
+              vec3 gold = vec3(0.9490, 0.7216, 0.3412);
+              vec3 col = bg + mix(magenta, gold, 0.62) * bloom * 0.48;
               float dither = (hash(gl_FragCoord.xy) - 0.5) / 255.0;
               gl_FragColor = vec4(col + dither, 1.0);
             }
@@ -713,8 +714,8 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
         const ease = 0.5 - 0.5 * Math.cos(Math.PI * p)
 
         if (mode === 'hero' && heroBoxRoot && heroLidPivot && heroCakeGroup) {
-          // 1. Box descends top-to-down on page load AND glides down onto petals with scroll
-          const dropY = (1 - ent) * 2.25 + (1 - smooth(0.0, 0.35, p)) * 0.5 - smooth(0.0, 0.35, p) * 0.16
+          // 1. Box starts visibly near top of frame on site open and glides smoothly down onto petals
+          const dropY = (1 - ent) * 0.85 + (1 - smooth(0.0, 0.35, p)) * 0.42 - smooth(0.0, 0.35, p) * 0.16
           heroBoxRoot.position.y = dropY
           heroBoxRoot.rotation.y = -0.44 + ease * 0.24
           // Steep downward pitch toward viewer (~80% face-on view of lid, easing slightly as lid opens)

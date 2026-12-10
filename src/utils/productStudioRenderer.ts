@@ -26,7 +26,7 @@ function getStudioRenderer(): {
 
     const pmrem = new THREE.PMREMGenerator(sharedRenderer)
     const envScene = new THREE.Scene()
-    envScene.background = new THREE.Color('#16100C')
+    envScene.background = new THREE.Color('#1A0B1E')
 
     const topMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.9, 1.2) })
     const sideMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.4, 1.0) })
@@ -123,7 +123,7 @@ function buildProductScene(
   // Matte espresso tabletop
   const floorGeo = new THREE.PlaneGeometry(14, 14)
   const floorMat = new THREE.MeshStandardMaterial({
-    color: '#140e0b',
+    color: '#16091A',
     roughness: 0.78,
     metalness: 0.05,
   })
@@ -656,16 +656,16 @@ export function renderProductThumbnail(product: BakeryProduct): string {
 
   const { renderer, env } = getStudioRenderer()
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#16100C')
+  scene.background = new THREE.Color('#1A0B1E')
   scene.environment = env
 
   const camera = new THREE.PerspectiveCamera(34, 600 / 400, 0.1, 30)
 
-  const ambient = new THREE.AmbientLight('#F6F0E4', 0.5)
+  const ambient = new THREE.AmbientLight('#FDF8F2', 0.5)
   const key = new THREE.SpotLight('#FFE6C4', 52, 16, Math.PI / 4, 0.55, 1.3)
   key.position.set(-2.5, 4.5, 3.5)
   key.castShadow = true
-  const rim = new THREE.PointLight('#D49B54', 28, 12, 1.4)
+  const rim = new THREE.PointLight('#F2B857', 28, 12, 1.4)
   rim.position.set(2.8, 2.2, -2.6)
   scene.add(ambient, key, rim)
 

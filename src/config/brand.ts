@@ -82,9 +82,9 @@ export const BRAND: BrandConfig = {
   priceInr: 1250,
   currencySymbol: '₹',
   colors: {
-    background: '#120D0A',
-    foreground: '#F6F0E4',
-    accent: '#D49B54',
+    background: '#1A0B1E',
+    foreground: '#FDF8F2',
+    accent: '#F2B857',
   },
   fonts: {
     display: 'Cormorant Garamond',

@@ -69,11 +69,11 @@ export function ProductsDrawer({
       />
 
       {/* Full-height Responsive Panel */}
-      <aside className="relative z-10 flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border-l border-[#D49B54]/20 bg-[#120D0A]/98 text-[#F6F0E4] shadow-2xl backdrop-blur-xl">
+      <aside className="relative z-10 flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border-l border-[#F2B857]/20 bg-[#1A0B1E]/98 text-[#FDF8F2] shadow-2xl backdrop-blur-xl">
         {/* Compact Sticky Header */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#F6F0E4]/10 px-4 py-3 sm:px-8 sm:py-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#FDF8F2]/10 px-4 py-3 sm:px-8 sm:py-5">
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.22em] text-[#D49B54] uppercase sm:text-[11px]">
+            <p className="text-[10px] tracking-[0.22em] text-[#F2B857] uppercase sm:text-[11px]">
               Fresh Daily Menu · {filteredProducts.length} Items
             </p>
             <h2
@@ -88,7 +88,7 @@ export function ProductsDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F6F0E4]/15 text-[#F6F0E4]/75 transition hover:border-[#D49B54]/60 hover:text-[#F6F0E4] sm:h-10 sm:w-10"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FDF8F2]/15 text-[#FDF8F2]/75 transition hover:border-[#F2B857]/60 hover:text-[#FDF8F2] sm:h-10 sm:w-10"
             aria-label="Close products menu"
           >
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -114,7 +114,7 @@ export function ProductsDrawer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search cakes, puffs, tea, coffee, mixtures, buns..."
-              className="w-full border border-[#F6F0E4]/15 bg-[#F6F0E4]/[0.03] px-3.5 py-2.5 text-xs text-[#F6F0E4] placeholder-[#F6F0E4]/40 outline-none transition focus:border-[#D49B54]"
+              className="w-full border border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.03] px-3.5 py-2.5 text-xs text-[#FDF8F2] placeholder-[#FDF8F2]/40 outline-none transition focus:border-[#F2B857]"
             />
 
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -127,8 +127,8 @@ export function ProductsDrawer({
                     onClick={() => setCategory(cat.id)}
                     className={`border px-2.5 py-1.5 text-[10px] tracking-[0.12em] uppercase transition sm:px-3.5 sm:py-2 sm:text-[11px] sm:tracking-[0.16em] ${
                       active
-                        ? 'border-[#D49B54] bg-[#D49B54] font-semibold text-[#120D0A]'
-                        : 'border-[#F6F0E4]/15 bg-[#F6F0E4]/[0.02] text-[#F6F0E4]/75 hover:border-[#D49B54]/50 hover:text-[#F6F0E4]'
+                        ? 'border-[#F2B857] bg-[#F2B857] font-semibold text-[#1A0B1E]'
+                        : 'border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.02] text-[#FDF8F2]/75 hover:border-[#F2B857]/50 hover:text-[#FDF8F2]'
                     }`}
                   >
                     {cat.label}
@@ -139,8 +139,8 @@ export function ProductsDrawer({
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="flex h-40 flex-col items-center justify-center border border-[#F6F0E4]/10 text-center">
-              <p className="font-display text-xl text-[#F6F0E4]/80 sm:text-2xl">
+            <div className="flex h-40 flex-col items-center justify-center border border-[#FDF8F2]/10 text-center">
+              <p className="font-display text-xl text-[#FDF8F2]/80 sm:text-2xl">
                 No matching bakery items
               </p>
               <button
@@ -149,7 +149,7 @@ export function ProductsDrawer({
                   setCategory('all')
                   setQuery('')
                 }}
-                className="mt-2 text-xs tracking-[0.2em] text-[#D49B54] uppercase underline underline-offset-4"
+                className="mt-2 text-xs tracking-[0.2em] text-[#F2B857] uppercase underline underline-offset-4"
               >
                 Show all items
               </button>
@@ -163,23 +163,23 @@ export function ProductsDrawer({
                     key={item.id}
                     className={`group flex flex-row overflow-hidden border transition sm:flex-col sm:justify-between ${
                       qty > 0
-                        ? 'border-[#D49B54]/70 bg-[#D49B54]/[0.06]'
-                        : 'border-[#F6F0E4]/12 bg-[#F6F0E4]/[0.02] hover:border-[#F6F0E4]/25'
+                        ? 'border-[#F2B857]/70 bg-[#F2B857]/[0.06]'
+                        : 'border-[#FDF8F2]/12 bg-[#FDF8F2]/[0.02] hover:border-[#FDF8F2]/25'
                     }`}
                   >
                     {/* Thumbnail: Compact left square on mobile, 3:2 card header on sm+ */}
-                    <div className="relative w-28 shrink-0 overflow-hidden bg-[#16100C] sm:aspect-[3/2] sm:w-full">
+                    <div className="relative w-28 shrink-0 overflow-hidden bg-[#1A0B1E] sm:aspect-[3/2] sm:w-full">
                       <ProductThumbnail
                         product={item}
                         className="transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120D0A]/75 via-transparent to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B1E]/75 via-transparent to-transparent" />
                       <div className="absolute inset-x-2 bottom-2 hidden items-center justify-between gap-2 sm:flex sm:inset-x-3 sm:bottom-2.5">
-                        <span className="border border-[#F6F0E4]/20 bg-[#120D0A]/75 px-2 py-0.5 text-[10px] tracking-[0.16em] text-[#F6F0E4]/85 uppercase backdrop-blur-sm">
+                        <span className="border border-[#FDF8F2]/20 bg-[#1A0B1E]/75 px-2 py-0.5 text-[10px] tracking-[0.16em] text-[#FDF8F2]/85 uppercase backdrop-blur-sm">
                           {item.portion}
                         </span>
                         {item.tag && (
-                          <span className="border border-[#D49B54]/50 bg-[#120D0A]/80 px-2 py-0.5 text-[9px] tracking-[0.16em] text-[#D49B54] uppercase backdrop-blur-sm">
+                          <span className="border border-[#F2B857]/50 bg-[#1A0B1E]/80 px-2 py-0.5 text-[9px] tracking-[0.16em] text-[#F2B857] uppercase backdrop-blur-sm">
                             {item.tag}
                           </span>
                         )}
@@ -190,30 +190,30 @@ export function ProductsDrawer({
                     <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-4">
                       <div>
                         <div className="mb-1 flex flex-wrap items-center gap-1.5 sm:hidden">
-                          <span className="text-[9px] tracking-[0.14em] text-[#F6F0E4]/55 uppercase">
+                          <span className="text-[9px] tracking-[0.14em] text-[#FDF8F2]/55 uppercase">
                             {item.portion}
                           </span>
                           {item.tag && (
-                            <span className="border border-[#D49B54]/40 bg-[#D49B54]/10 px-1.5 py-0.5 text-[8px] tracking-[0.12em] text-[#D49B54] uppercase">
+                            <span className="border border-[#F2B857]/40 bg-[#F2B857]/10 px-1.5 py-0.5 text-[8px] tracking-[0.12em] text-[#F2B857] uppercase">
                               {item.tag}
                             </span>
                           )}
                         </div>
 
                         <h3
-                          className="font-display text-lg leading-tight text-[#F6F0E4] sm:text-xl sm:leading-snug"
+                          className="font-display text-lg leading-tight text-[#FDF8F2] sm:text-xl sm:leading-snug"
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {item.name}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#F6F0E4]/65 sm:mt-1.5 sm:text-xs">
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#FDF8F2]/65 sm:mt-1.5 sm:text-xs">
                           {item.description}
                         </p>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between border-t border-[#F6F0E4]/10 pt-2.5 sm:mt-4 sm:pt-3.5">
+                      <div className="mt-3 flex items-center justify-between border-t border-[#FDF8F2]/10 pt-2.5 sm:mt-4 sm:pt-3.5">
                         <span
-                          className="font-display text-xl text-[#D49B54] sm:text-2xl"
+                          className="font-display text-xl text-[#F2B857] sm:text-2xl"
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {BRAND.currencySymbol}
@@ -221,11 +221,11 @@ export function ProductsDrawer({
                         </span>
 
                         {qty > 0 ? (
-                          <div className="flex items-center gap-2 border border-[#D49B54]/60 bg-[#120D0A] px-2 py-0.5 sm:gap-2.5 sm:py-1">
+                          <div className="flex items-center gap-2 border border-[#F2B857]/60 bg-[#1A0B1E] px-2 py-0.5 sm:gap-2.5 sm:py-1">
                             <button
                               type="button"
                               onClick={() => onUpdateCart(item.id, -1)}
-                              className="flex h-6 w-6 items-center justify-center text-xs text-[#F6F0E4] transition hover:text-[#D49B54]"
+                              className="flex h-6 w-6 items-center justify-center text-xs text-[#FDF8F2] transition hover:text-[#F2B857]"
                               aria-label={`Remove one ${item.name}`}
                             >
                               −
@@ -236,7 +236,7 @@ export function ProductsDrawer({
                             <button
                               type="button"
                               onClick={() => onUpdateCart(item.id, 1)}
-                              className="flex h-6 w-6 items-center justify-center text-xs text-[#F6F0E4] transition hover:text-[#D49B54]"
+                              className="flex h-6 w-6 items-center justify-center text-xs text-[#FDF8F2] transition hover:text-[#F2B857]"
                               aria-label={`Add one ${item.name}`}
                             >
                               +
@@ -246,7 +246,7 @@ export function ProductsDrawer({
                           <button
                             type="button"
                             onClick={() => onUpdateCart(item.id, 1)}
-                            className="border border-[#F6F0E4]/25 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F6F0E4] uppercase transition hover:border-[#D49B54] hover:bg-[#D49B54] hover:text-[#120D0A] sm:px-3.5 sm:py-1.5 sm:text-[11px]"
+                            className="border border-[#FDF8F2]/25 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#FDF8F2] uppercase transition hover:border-[#F2B857] hover:bg-[#F2B857] hover:text-[#1A0B1E] sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                           >
                             + Add
                           </button>
@@ -261,15 +261,15 @@ export function ProductsDrawer({
         </div>
 
         {/* Compact Sticky Bottom Action Bar */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#D49B54]/25 bg-[#0d0907] px-4 py-3 sm:px-8 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#F2B857]/25 bg-[#130716] px-4 py-3 sm:px-8 sm:py-4">
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.18em] text-[#F6F0E4]/55 uppercase">
+            <p className="text-[10px] tracking-[0.18em] text-[#FDF8F2]/55 uppercase">
               {itemCount > 0
                 ? `${itemCount} ${itemCount === 1 ? 'Item' : 'Items'} Selected`
                 : 'Fresh Daily Menu'}
             </p>
             <p
-              className="truncate font-display text-lg text-[#D49B54] sm:text-2xl"
+              className="truncate font-display text-lg text-[#F2B857] sm:text-2xl"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {itemCount > 0
@@ -282,7 +282,7 @@ export function ProductsDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="hidden border border-[#F6F0E4]/20 px-4 py-2.5 text-[11px] tracking-[0.2em] text-[#F6F0E4]/80 uppercase transition hover:border-[#F6F0E4]/45 sm:inline-flex"
+              className="hidden border border-[#FDF8F2]/20 px-4 py-2.5 text-[11px] tracking-[0.2em] text-[#FDF8F2]/80 uppercase transition hover:border-[#FDF8F2]/45 sm:inline-flex"
             >
               Back
             </button>
@@ -292,7 +292,7 @@ export function ProductsDrawer({
                 onClose()
                 onProceedToOrder()
               }}
-              className="bg-[#D49B54] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-[#120D0A] uppercase transition hover:bg-[#e1ae6d] sm:px-6 sm:py-3 sm:text-[11px] sm:tracking-[0.22em]"
+              className="bg-[#F2B857] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-[#1A0B1E] uppercase transition hover:bg-[#f6c675] sm:px-6 sm:py-3 sm:text-[11px] sm:tracking-[0.22em]"
             >
               {itemCount > 0 ? 'Proceed to Order →' : 'Order Cake →'}
             </button>
