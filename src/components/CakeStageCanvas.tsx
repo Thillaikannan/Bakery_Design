@@ -223,22 +223,22 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
 
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40)
 
-      const ambient = new THREE.AmbientLight('#FDF8F2', mode === 'hero' ? 0.75 : 0.48)
+      const ambient = new THREE.AmbientLight('#FDF8F2', mode === 'hero' ? 0.78 : 0.95)
       scene.add(ambient)
 
-      const keyLight = new THREE.SpotLight('#FFE8C8', 56, 20, Math.PI / 3.8, 0.55, 1.35)
-      keyLight.position.set(-2.8, 5.6, 4.2)
+      const keyLight = new THREE.SpotLight('#FFE8C8', 72, 22, Math.PI / 3.6, 0.55, 1.25)
+      keyLight.position.set(-2.6, 5.6, 4.4)
       keyLight.castShadow = true
       keyLight.shadow.mapSize.set(1024, 1024)
       keyLight.shadow.bias = -0.0005
       scene.add(keyLight)
 
-      const rimLight = new THREE.PointLight('#D956C2', 32, 14, 1.5)
+      const rimLight = new THREE.PointLight('#D956C2', 36, 16, 1.4)
       rimLight.position.set(3.4, 2.4, -3.2)
       scene.add(rimLight)
 
-      const fillLight = new THREE.DirectionalLight('#F2B857', 0.55)
-      fillLight.position.set(3.0, 2.2, 4.2)
+      const fillLight = new THREE.DirectionalLight('#F2B857', 0.85)
+      fillLight.position.set(3.0, 2.6, 4.4)
       scene.add(fillLight)
 
       const stageGroup = new THREE.Group()
@@ -736,23 +736,27 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           camera.position.set(0, 2.85 - ease * 0.4, 5.25 - ease * 0.85)
           camera.lookAt(0, 0.02 + cakeRise * 0.12, 0)
         } else if (mode === 'scene2') {
+          const isMob = window.innerWidth < 768
+          stageGroup.position.set(isMob ? 0 : 0.72, isMob ? 0.35 : 0.05, 0)
           camera.position.set(
-            1.65 - ease * 0.65,
-            0.35 - ease * 0.18,
-            2.35 - ease * 0.35
+            (isMob ? 0.25 : 0.45) - ease * 0.35,
+            0.95 - ease * 0.18,
+            4.15 - ease * 0.45
           )
-          camera.lookAt(0.15, -0.02, 0.15)
-          stageGroup.rotation.y = 0.52 + ease * 0.38
-          keyLight.position.set(2.5 - ease * 2.2, 3.2, 3.6)
+          camera.lookAt(isMob ? 0 : 0.45, 0.0, 0)
+          stageGroup.rotation.y = 0.65 + ease * 0.45
+          keyLight.position.set(2.5 - ease * 1.8, 4.0, 4.2)
         } else if (mode === 'scene3') {
+          const isMob = window.innerWidth < 768
+          stageGroup.position.set(isMob ? 0 : -0.68, isMob ? 0.35 : -0.04, 0)
           camera.position.set(
-            -1.05 + ease * 0.55,
-            0.78 + ease * 0.42,
-            4.65 - ease * 0.65
+            (isMob ? -0.15 : -0.35) + ease * 0.35,
+            0.92 + ease * 0.28,
+            4.55 - ease * 0.55
           )
-          camera.lookAt(-0.18, 0.08, 0)
+          camera.lookAt(isMob ? 0 : -0.4, 0.06, 0)
           stageGroup.rotation.y = 0.35 - ease * 0.55
-          keyLight.position.set(-2.6 + ease * 2.4, 5.0, 3.4)
+          keyLight.position.set(-2.6 + ease * 2.2, 5.0, 4.0)
         } else {
           camera.position.set(0, 0, 5)
           camera.lookAt(0, 0, 0)

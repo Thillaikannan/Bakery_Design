@@ -5,6 +5,8 @@ const CACHE = new Map<string, string>()
 
 let sharedRenderer: THREE.WebGLRenderer | null = null
 let sharedEnv: THREE.Texture | null = null
+let sharedBumpLight: THREE.CanvasTexture | null = null
+let sharedBumpDark: THREE.CanvasTexture | null = null
 
 function getStudioRenderer(): {
   renderer: THREE.WebGLRenderer
@@ -17,12 +19,11 @@ function getStudioRenderer(): {
       preserveDrawingBuffer: true,
       powerPreference: 'high-performance',
     })
-    sharedRenderer.setSize(600, 400, false)
+    sharedRenderer.setSize(420, 280, false)
     sharedRenderer.setPixelRatio(1)
     sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping
-    sharedRenderer.toneMappingExposure = 1.22
-    sharedRenderer.shadowMap.enabled = true
-    sharedRenderer.shadowMap.type = THREE.PCFSoftShadowMap
+    sharedRenderer.toneMappingExposure = 1.24
+    sharedRenderer.shadowMap.enabled = false
 
     const pmrem = new THREE.PMREMGenerator(sharedRenderer)
     const envScene = new THREE.Scene()
@@ -49,18 +50,21 @@ function getStudioRenderer(): {
   return { renderer: sharedRenderer, env: sharedEnv! }
 }
 
-function makeCrumbBump(seed: number, dark = false): THREE.CanvasTexture {
-  const size = 256
+function getCrumbBump(dark = false): THREE.CanvasTexture {
+  if (dark && sharedBumpDark) return sharedBumpDark
+  if (!dark && sharedBumpLight) return sharedBumpLight
+
+  const size = 128
   const c = document.createElement('canvas')
   c.width = size
   c.height = size
   const ctx = c.getContext('2d')!
   ctx.fillStyle = '#808080'
   ctx.fillRect(0, 0, size, size)
-  for (let i = 0; i < 1600; i++) {
-    const x = Math.abs((Math.sin(i * 12.98 + seed) * 43758.5) % 1) * size
-    const y = Math.abs((Math.sin(i * 78.23 + seed) * 19341.1) % 1) * size
-    const r = 0.6 + (i % 4) * 0.45
+  for (let i = 0; i < 650; i++) {
+    const x = Math.abs((Math.sin(i * 12.98) * 43758.5) % 1) * size
+    const y = Math.abs((Math.sin(i * 78.23) * 19341.1) % 1) * size
+    const r = 0.5 + (i % 4) * 0.35
     ctx.fillStyle =
       i % 2 === 0
         ? dark
@@ -74,6 +78,8 @@ function makeCrumbBump(seed: number, dark = false): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(c)
   tex.wrapS = THREE.RepeatWrapping
   tex.wrapT = THREE.RepeatWrapping
+  if (dark) sharedBumpDark = tex
+  else sharedBumpLight = tex
   return tex
 }
 
@@ -117,8 +123,7 @@ function buildProductScene(
   scene.add(group)
 
   const id = product.id
-  const bump = makeCrumbBump(id.length * 7 + id.charCodeAt(0))
-  disposables.push(bump)
+  const bump = getCrumbBump(false)
 
   // Matte espresso tabletop
   const floorGeo = new THREE.PlaneGeometry(14, 14)
@@ -659,12 +664,11 @@ export function renderProductThumbnail(product: BakeryProduct): string {
   scene.background = new THREE.Color('#1A0B1E')
   scene.environment = env
 
-  const camera = new THREE.PerspectiveCamera(34, 600 / 400, 0.1, 30)
+  const camera = new THREE.PerspectiveCamera(34, 420 / 280, 0.1, 30)
 
-  const ambient = new THREE.AmbientLight('#FDF8F2', 0.5)
+  const ambient = new THREE.AmbientLight('#FDF8F2', 0.6)
   const key = new THREE.SpotLight('#FFE6C4', 52, 16, Math.PI / 4, 0.55, 1.3)
   key.position.set(-2.5, 4.5, 3.5)
-  key.castShadow = true
   const rim = new THREE.PointLight('#F2B857', 28, 12, 1.4)
   rim.position.set(2.8, 2.2, -2.6)
   scene.add(ambient, key, rim)
@@ -673,9 +677,13 @@ export function renderProductThumbnail(product: BakeryProduct): string {
   buildProductScene(product, scene, camera, disposables)
 
   renderer.render(scene, camera)
-  const dataUrl = renderer.domElement.toDataURL('image/webp', 0.88)
+  const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.85)
 
   disposables.forEach((d) => d.dispose())
   CACHE.set(product.id, dataUrl)
   return dataUrl
+}
+
+export function getCachedProductThumbnail(id: string): string | null {
+  return CACHE.get(id) ?? null
 }

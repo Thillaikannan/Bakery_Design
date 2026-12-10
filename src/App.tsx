@@ -53,7 +53,6 @@ export function App() {
   const heroBoxRef = useRef<CakeStageHandle | null>(null)
   const scene2SeqRef = useRef<CakeStageHandle | null>(null)
   const scene3SeqRef = useRef<CakeStageHandle | null>(null)
-  const revealSeqRef = useRef<CakeStageHandle | null>(null)
   const productRef = useRef<CarriedProductHandle | null>(null)
 
   const heroSlideRef = useRef<HTMLElement | null>(null)
@@ -90,7 +89,6 @@ export function App() {
     }
     scene2SeqRef.current?.setProgress(segment(p, 0.22, 0.52))
     scene3SeqRef.current?.setProgress(segment(p, 0.50, 0.78))
-    revealSeqRef.current?.setProgress(segment(p, 0.75, 0.98))
 
     // 2. Slide-up transitions between full-screen panels
     const s2Enter = smoothstep(0.20, 0.30, p)
@@ -453,12 +451,21 @@ export function App() {
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden opacity-0 shadow-[0_-40px_90px_rgba(0,0,0,0.95)] will-change-transform"
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 overflow-hidden bg-[#1A0B1E]">
+                {/* Matching Krish Bakery marigold & rose petal bed from Layer 1 */}
+                <img
+                  src={BRAND.assets.petalsBackdrop}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full scale-105 object-cover object-center brightness-[0.46] contrast-[1.06] saturate-[1.05]"
+                />
                 {readyDownstream && (
-                  <CakeStageCanvas ref={scene2SeqRef} mode="scene2" />
+                  <div className="pointer-events-none absolute inset-0 z-10">
+                    <CakeStageCanvas ref={scene2SeqRef} mode="scene2" transparent />
+                  </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B1E]/92 via-[#1A0B1E]/20 to-[#1A0B1E]/55" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1A0B1E]/75 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#1A0B1E]/95 via-[#1A0B1E]/35 to-[#1A0B1E]/65" />
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#1A0B1E]/85 via-[#1A0B1E]/30 to-transparent" />
               </div>
 
               <div
@@ -508,12 +515,21 @@ export function App() {
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-end overflow-hidden opacity-0 shadow-[0_-40px_90px_rgba(0,0,0,0.95)] will-change-transform"
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 overflow-hidden bg-[#1A0B1E]">
+                {/* Matching Krish Bakery marigold & rose petal bed from Layer 1 */}
+                <img
+                  src={BRAND.assets.petalsBackdrop}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full scale-105 object-cover object-bottom brightness-[0.44] contrast-[1.06] saturate-[1.05]"
+                />
                 {readyDownstream && (
-                  <CakeStageCanvas ref={scene3SeqRef} mode="scene3" />
+                  <div className="pointer-events-none absolute inset-0 z-10">
+                    <CakeStageCanvas ref={scene3SeqRef} mode="scene3" transparent />
+                  </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B1E]/92 via-[#1A0B1E]/25 to-[#1A0B1E]/55" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#1A0B1E]/80 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#1A0B1E]/95 via-[#1A0B1E]/35 to-[#1A0B1E]/65" />
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-l from-[#1A0B1E]/85 via-[#1A0B1E]/30 to-transparent" />
               </div>
 
               <div
@@ -568,11 +584,23 @@ export function App() {
               className="absolute inset-0 z-10 flex h-full w-full flex-col justify-between overflow-hidden opacity-0 shadow-[0_-40px_90px_rgba(0,0,0,0.98)] will-change-transform"
               style={{ transform: 'translate3d(0, 100%, 0)' }}
             >
-              <div className="absolute inset-0">
-                {readyDownstream && (
-                  <CakeStageCanvas ref={revealSeqRef} mode="reveal" />
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A0B1E]/55 via-transparent to-[#1A0B1E]/88" />
+              <div className="absolute inset-0 overflow-hidden bg-[#1A0B1E]">
+                {/* Matching Krish Bakery marigold & rose petal bed from Layer 1 */}
+                <img
+                  src={BRAND.assets.petalsBackdrop}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full scale-105 object-cover object-center brightness-[0.38] contrast-[1.08] saturate-[1.05]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 48%, rgba(242, 184, 87, 0.24), rgba(141, 43, 136, 0.28) 44%, rgba(26, 11, 30, 0.88) 82%)',
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1A0B1E]/65 via-transparent to-[#1A0B1E]/92" />
               </div>
 
               {/* Giant Stacked Display Headline + K Logo Mark sitting BEHIND the z-20 CarriedProduct Tin */}
