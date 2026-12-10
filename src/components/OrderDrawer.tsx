@@ -77,8 +77,20 @@ export function OrderDrawer({
 
       <aside
         data-lenis-prevent
-        className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#F2B857]/20 bg-[#1A0B1E]/95 p-5 text-[#FDF8F2] shadow-2xl backdrop-blur-xl sm:p-8"
+        className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#F2B857]/25 bg-[#1A0B1E] p-5 text-[#FDF8F2] shadow-2xl sm:p-8"
       >
+        {/* Matching Layer 1 Krish Bakery petal backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <img
+            src={BRAND.assets.petalsBackdrop}
+            alt=""
+            className="h-full w-full scale-105 object-cover object-center brightness-[0.35] contrast-[1.08] saturate-[1.08]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B1E]/82 via-[#1A0B1E]/72 to-[#1A0B1E]/92" />
+        </div>
         <div>
           <div className="flex items-center justify-between border-b border-[#FDF8F2]/10 pb-5">
             <div>
@@ -358,15 +370,15 @@ export function OrderDrawer({
                 >
                   Email for Order Confirmation
                 </label>
-                <input
-                  id="bakery-order-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="w-full border border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.03] px-4 py-3 text-sm text-[#FDF8F2] placeholder-[#FDF8F2]/30 outline-none transition focus:border-[#F2B857]"
-                />
+                  <input
+                    id="bakery-order-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@domain.com"
+                    className="w-full border border-[#FDF8F2]/20 bg-[#1A0B1E]/75 px-4 py-3 text-sm text-[#FDF8F2] placeholder-[#FDF8F2]/35 backdrop-blur-sm outline-none transition focus:border-[#F2B857]"
+                  />
               </div>
 
               <div className="flex items-baseline justify-between pt-1">

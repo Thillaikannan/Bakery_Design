@@ -69,9 +69,22 @@ export function ProductsDrawer({
       />
 
       {/* Full-height Responsive Panel */}
-      <aside className="relative z-10 flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border-l border-[#F2B857]/20 bg-[#1A0B1E]/98 text-[#FDF8F2] shadow-2xl backdrop-blur-xl">
+      <aside className="relative z-10 flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border-l border-[#F2B857]/25 bg-[#1A0B1E] text-[#FDF8F2] shadow-2xl">
+        {/* Matching Layer 1 Krish Bakery petal backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <img
+            src={BRAND.assets.petalsBackdrop}
+            alt=""
+            className="h-full w-full scale-105 object-cover object-center brightness-[0.38] contrast-[1.08] saturate-[1.08]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1A0B1E]/80 via-[#1A0B1E]/68 to-[#1A0B1E]/90" />
+        </div>
+
         {/* Compact Sticky Header */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#FDF8F2]/10 px-4 py-3 sm:px-8 sm:py-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#FDF8F2]/12 bg-[#1A0B1E]/75 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-5">
           <div className="min-w-0">
             <p className="text-[10px] tracking-[0.22em] text-[#F2B857] uppercase sm:text-[11px]">
               Fresh Daily Menu · {filteredProducts.length} Items
@@ -114,7 +127,7 @@ export function ProductsDrawer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search cakes, puffs, tea, coffee, mixtures, buns..."
-              className="w-full border border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.03] px-3.5 py-2.5 text-xs text-[#FDF8F2] placeholder-[#FDF8F2]/40 outline-none transition focus:border-[#F2B857]"
+              className="w-full border border-[#FDF8F2]/20 bg-[#1A0B1E]/75 px-3.5 py-2.5 text-xs text-[#FDF8F2] placeholder-[#FDF8F2]/45 backdrop-blur-sm outline-none transition focus:border-[#F2B857]"
             />
 
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -125,10 +138,10 @@ export function ProductsDrawer({
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`border px-2.5 py-1.5 text-[10px] tracking-[0.12em] uppercase transition sm:px-3.5 sm:py-2 sm:text-[11px] sm:tracking-[0.16em] ${
+                    className={`border px-2.5 py-1.5 text-[10px] tracking-[0.12em] uppercase backdrop-blur-sm transition sm:px-3.5 sm:py-2 sm:text-[11px] sm:tracking-[0.16em] ${
                       active
                         ? 'border-[#F2B857] bg-[#F2B857] font-semibold text-[#1A0B1E]'
-                        : 'border-[#FDF8F2]/15 bg-[#FDF8F2]/[0.02] text-[#FDF8F2]/75 hover:border-[#F2B857]/50 hover:text-[#FDF8F2]'
+                        : 'border-[#FDF8F2]/20 bg-[#1A0B1E]/65 text-[#FDF8F2]/85 hover:border-[#F2B857]/60 hover:text-[#FDF8F2]'
                     }`}
                   >
                     {cat.label}
@@ -161,10 +174,10 @@ export function ProductsDrawer({
                 return (
                   <div
                     key={item.id}
-                    className={`group flex flex-row overflow-hidden border transition sm:flex-col sm:justify-between ${
+                    className={`group flex flex-row overflow-hidden border backdrop-blur-sm transition sm:flex-col sm:justify-between ${
                       qty > 0
-                        ? 'border-[#F2B857]/70 bg-[#F2B857]/[0.06]'
-                        : 'border-[#FDF8F2]/12 bg-[#FDF8F2]/[0.02] hover:border-[#FDF8F2]/25'
+                        ? 'border-[#F2B857]/80 bg-[#1A0B1E]/85'
+                        : 'border-[#FDF8F2]/15 bg-[#1A0B1E]/72 hover:border-[#F2B857]/45'
                     }`}
                   >
                     {/* Thumbnail: Compact left square on mobile, 3:2 card header on sm+ */}
@@ -261,7 +274,7 @@ export function ProductsDrawer({
         </div>
 
         {/* Compact Sticky Bottom Action Bar */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#F2B857]/25 bg-[#130716] px-4 py-3 sm:px-8 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#F2B857]/25 bg-[#1A0B1E]/85 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4">
           <div className="min-w-0">
             <p className="text-[10px] tracking-[0.18em] text-[#FDF8F2]/55 uppercase">
               {itemCount > 0
