@@ -139,7 +139,127 @@ function buildProductScene(
   scene.add(floor)
   disposables.push(floorGeo, floorMat)
 
-  if (product.category === 'cakes') {
+  if (product.category === 'holiday') {
+    addPlate(group, disposables, 1.38)
+    if (id === 'holiday-plum-cake' || id === 'holiday-new-year-cake') {
+      const isNY = id === 'holiday-new-year-cake'
+      const bodyMat = new THREE.MeshPhysicalMaterial({
+        color: isNY ? '#f2e4ce' : '#3a1f12',
+        roughness: isNY ? 0.35 : 0.65,
+        clearcoat: isNY ? 0.55 : 0.08,
+        bumpMap: bump,
+        bumpScale: isNY ? 0.01 : 0.025,
+      })
+      const cake = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.68, 64), bodyMat)
+      cake.position.y = 0.04
+      group.add(cake)
+      const garnishMat = new THREE.MeshStandardMaterial({
+        color: isNY ? '#e8b658' : '#b81d2a',
+        roughness: 0.25,
+        metalness: isNY ? 0.92 : 0.08,
+      })
+      const nutMat = new THREE.MeshStandardMaterial({ color: '#d8a66c', roughness: 0.5 })
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2
+        const g = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 14), garnishMat)
+        g.position.set(Math.cos(a) * 0.58, 0.41, Math.sin(a) * 0.58)
+        group.add(g)
+        const n = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), nutMat)
+        n.position.set(Math.cos(a + 0.35) * 0.35, 0.4, Math.sin(a + 0.35) * 0.35)
+        group.add(n)
+        disposables.push(g.geometry, n.geometry)
+      }
+      if (isNY) {
+        const starGeo = new THREE.OctahedronGeometry(0.14, 0)
+        const star = new THREE.Mesh(starGeo, garnishMat)
+        star.position.set(0, 0.54, 0)
+        star.scale.set(1, 1.35, 0.4)
+        group.add(star)
+        disposables.push(starGeo)
+      }
+      disposables.push(bodyMat, cake.geometry, garnishMat, nutMat)
+      camera.position.set(0.25, 1.35, 3.1)
+      camera.lookAt(0, 0.1, 0)
+    } else if (id === 'holiday-yule-log') {
+      const logGeo = new THREE.CylinderGeometry(0.45, 0.45, 1.48, 48)
+      logGeo.rotateZ(Math.PI / 2)
+      const logMat = new THREE.MeshPhysicalMaterial({
+        color: '#23120b',
+        roughness: 0.25,
+        clearcoat: 0.8,
+        bumpMap: bump,
+        bumpScale: 0.02,
+      })
+      const log = new THREE.Mesh(logGeo, logMat)
+      log.position.y = 0.05
+      const berryMat = new THREE.MeshPhysicalMaterial({ color: '#b81d2a', roughness: 0.15, clearcoat: 1 })
+      const leafMat = new THREE.MeshStandardMaterial({ color: '#1e522d', roughness: 0.55 })
+      const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 16), berryMat)
+      b1.position.set(-0.1, 0.52, 0.08)
+      const b2 = b1.clone()
+      b2.position.set(0.05, 0.51, -0.05)
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 6), leafMat)
+      leaf.position.set(0.18, 0.49, 0.05)
+      leaf.rotation.z = Math.PI / 2.2
+      group.add(log, b1, b2, leaf)
+      disposables.push(logGeo, logMat, berryMat, leafMat, b1.geometry, leaf.geometry)
+      camera.position.set(0.3, 1.25, 3.0)
+      camera.lookAt(0, 0.08, 0)
+    } else if (id === 'holiday-gift-hamper') {
+      const boxGeo = new THREE.BoxGeometry(1.3, 0.58, 1.0)
+      const boxMat = new THREE.MeshStandardMaterial({ color: '#eab048', roughness: 0.4 })
+      const lidGeo = new THREE.BoxGeometry(1.34, 0.16, 1.04)
+      const lidMat = new THREE.MeshStandardMaterial({ color: '#b83ea8', roughness: 0.35 })
+      const box = new THREE.Mesh(boxGeo, boxMat)
+      box.position.y = -0.02
+      const lid = new THREE.Mesh(lidGeo, lidMat)
+      lid.position.y = 0.32
+      const ribGeo = new THREE.BoxGeometry(1.36, 0.72, 0.14)
+      const ribMat = new THREE.MeshStandardMaterial({ color: '#f2b857', roughness: 0.2, metalness: 0.85 })
+      const rib = new THREE.Mesh(ribGeo, ribMat)
+      rib.position.y = 0.05
+      group.add(box, lid, rib)
+      group.rotation.y = 0.45
+      disposables.push(boxGeo, boxMat, lidGeo, lidMat, ribGeo, ribMat)
+      camera.position.set(0.25, 1.32, 3.05)
+      camera.lookAt(0, 0.05, 0)
+    } else if (id === 'holiday-spiced-apple') {
+      const mugGeo = new THREE.CylinderGeometry(0.52, 0.4, 0.82, 48)
+      const mugMat = new THREE.MeshStandardMaterial({ color: '#7a1924', roughness: 0.28 })
+      const mug = new THREE.Mesh(mugGeo, mugMat)
+      mug.position.y = 0.12
+      const liqGeo = new THREE.CylinderGeometry(0.47, 0.47, 0.05, 48)
+      const liqMat = new THREE.MeshPhysicalMaterial({ color: '#b53a28', roughness: 0.12, clearcoat: 0.9 })
+      const liq = new THREE.Mesh(liqGeo, liqMat)
+      liq.position.y = 0.51
+      const stickGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.45, 12)
+      const stickMat = new THREE.MeshStandardMaterial({ color: '#7d4420', roughness: 0.7 })
+      const stick = new THREE.Mesh(stickGeo, stickMat)
+      stick.position.set(0.15, 0.58, 0)
+      stick.rotation.z = -0.45
+      group.add(mug, liq, stick)
+      disposables.push(mugGeo, mugMat, liqGeo, liqMat, stickGeo, stickMat)
+      camera.position.set(0.15, 1.32, 2.85)
+      camera.lookAt(0, 0.14, 0)
+    } else {
+      // Gingerbread cookies
+      const gMat = new THREE.MeshStandardMaterial({ color: '#a86028', roughness: 0.7, bumpMap: bump, bumpScale: 0.025 })
+      const starGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.1, 5)
+      ;[
+        [-0.38, -0.22, 0.15],
+        [0.36, -0.22, -0.12],
+        [0.0, -0.08, 0.0],
+      ].forEach(([ox, oy, oz], idx) => {
+        const c = new THREE.Mesh(starGeo, gMat)
+        c.position.set(ox, oy, oz)
+        c.rotation.y = idx * 0.6
+        group.add(c)
+      })
+      disposables.push(gMat, starGeo)
+      camera.position.set(0.2, 1.38, 2.95)
+      camera.lookAt(0, 0.02, 0)
+    }
+  } else if (product.category === 'cakes') {
     addPlate(group, disposables, 1.35)
     if (id.startsWith('pastry-')) {
       // Triangular layered pastry slice

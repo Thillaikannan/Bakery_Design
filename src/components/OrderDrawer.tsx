@@ -95,7 +95,7 @@ export function OrderDrawer({
           <div className="flex items-center justify-between border-b border-[#FDF8F2]/10 pb-5">
             <div>
               <p className="text-[11px] tracking-[0.24em] text-[#F2B857] uppercase">
-                Fresh Bakery Order
+                Christmas & New Year Order
               </p>
               <h2
                 id="bakery-order-title"
@@ -299,7 +299,7 @@ export function OrderDrawer({
                         }`}
                       >
                         <div className="text-xs font-medium tracking-wider uppercase">
-                          Tiered Cake
+                          New Year Tiered
                         </div>
                         <div className="mt-1 text-xs text-[#FDF8F2]/60">
                           {BRAND.currencySymbol}
@@ -405,8 +405,8 @@ export function OrderDrawer({
         </div>
 
         <p className="mt-6 border-t border-[#FDF8F2]/10 pt-4 text-[11px] leading-relaxed text-[#FDF8F2]/45">
-          Baked fresh daily at Krish Bakery using pure cream and dark chocolate.
-          Same-day store pickup or local delivery available.
+          Pre-order Christmas Eve & New Year 2027 cakes, plum loaves, and gift
+          boxes for fresh morning pickup or local Vallioor delivery.
         </p>
       </aside>
     </div>

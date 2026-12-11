@@ -1,5 +1,6 @@
 export type ProductCategoryId =
   | 'all'
+  | 'holiday'
   | 'cakes'
   | 'puffs'
   | 'beverages'
@@ -23,6 +24,7 @@ export const PRODUCT_CATEGORIES: Array<{
   label: string
 }> = [
   { id: 'all', label: 'All Items' },
+  { id: 'holiday', label: 'Christmas & New Year' },
   { id: 'cakes', label: 'Cakes & Pastries' },
   { id: 'puffs', label: 'Puffs & Savoury' },
   { id: 'beverages', label: 'Juices, Tea & Coffee' },
@@ -32,6 +34,61 @@ export const PRODUCT_CATEGORIES: Array<{
 ]
 
 export const BAKERY_PRODUCTS: BakeryProduct[] = [
+  // Christmas & New Year Specials
+  {
+    id: 'holiday-plum-cake',
+    category: 'holiday',
+    name: 'Rich Christmas Plum Cake',
+    description: 'Traditional spiced fruit cake baked with black raisins, cashews, almonds, and caramel.',
+    portion: '1 kg',
+    priceInr: 850,
+    tag: 'Christmas Special',
+  },
+  {
+    id: 'holiday-yule-log',
+    category: 'holiday',
+    name: 'Chocolate Yule Log Roll',
+    description: 'Rolled soft cocoa sponge filled with whipped chocolate truffle cream and festive berries.',
+    portion: '500 g',
+    priceInr: 680,
+    tag: 'Limited Batch',
+  },
+  {
+    id: 'holiday-new-year-cake',
+    category: 'holiday',
+    name: 'New Year 2027 Gold Celebration Cake',
+    description: 'Vanilla bean and salted caramel layered cake finished with edible gold shimmer.',
+    portion: '1 kg',
+    priceInr: 1450,
+    tag: 'New Year 2027',
+  },
+  {
+    id: 'holiday-gingerbread',
+    category: 'holiday',
+    name: 'Spiced Gingerbread & Honey Cookies',
+    description: 'Crisp cinnamon, ginger, and honey cookies baked golden for winter tea.',
+    portion: '200 g Pack',
+    priceInr: 180,
+    tag: 'Festive Bake',
+  },
+  {
+    id: 'holiday-gift-hamper',
+    category: 'holiday',
+    name: 'Festive Sweets & Dry-Fruit Gift Box',
+    description: 'Assorted cashew fudge, ghee Mysore Pak, and roasted nuts packed in a KRISH box.',
+    portion: '500 g Box',
+    priceInr: 520,
+    tag: 'Gift Edition',
+  },
+  {
+    id: 'holiday-spiced-apple',
+    category: 'holiday',
+    name: 'Warm Spiced Cinnamon Apple Drink',
+    description: 'Winter apple and cranberry infusion gently simmered with cinnamon and clove.',
+    portion: '250 ml',
+    priceInr: 95,
+  },
+
   // Cakes & Pastries
   {
     id: 'cake-truffle',

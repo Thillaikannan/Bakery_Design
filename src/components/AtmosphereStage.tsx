@@ -65,7 +65,7 @@ export function AtmosphereStage({
       uVelocity: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
       uColorA: { value: new THREE.Color('#F2B857') },
-      uColorB: { value: new THREE.Color('#D956C2') },
+      uColorB: { value: new THREE.Color('#FDF8F2') },
     }
 
     const material = new THREE.ShaderMaterial({
@@ -85,21 +85,22 @@ export function AtmosphereStage({
 
         void main() {
           vec3 pos = position;
-          float drift = uTime * 0.14 + aPhase;
-          pos.y += mod(uScroll * 7.5 + drift * 0.25, 10.0) - 5.0 - pos.y * 0.0;
-          pos.y = mod(position.y + uScroll * 8.0 + uTime * 0.08 + 5.0, 10.0) - 5.0;
-          pos.x += sin(drift * 0.8) * 0.18;
-          pos.z += cos(drift * 0.6) * 0.15;
+          float drift = uTime * 0.16 + aPhase;
+          float isSnow = step(0.45, fract(aPhase * 0.713));
+          float dir = mix(1.0, -1.0, isSnow);
+          pos.y = mod(position.y + dir * (uTime * 0.16) + uScroll * 8.0 + 5.0, 10.0) - 5.0;
+          pos.x += sin(drift * 0.85) * 0.22;
+          pos.z += cos(drift * 0.65) * 0.15;
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
 
-          float baseSize = (16.0 * aScale + abs(uVelocity) * 2.5) * uPixelRatio;
-          gl_PointSize = clamp(baseSize * (1.0 / -mvPosition.z), 1.5, 18.0);
+          float baseSize = (18.0 * aScale + abs(uVelocity) * 2.5) * uPixelRatio;
+          gl_PointSize = clamp(baseSize * (1.0 / -mvPosition.z), 1.5, 20.0);
 
           float edgeFade = smoothstep(-5.0, -3.2, pos.y) * (1.0 - smoothstep(3.2, 5.0, pos.y));
-          vAlpha = edgeFade * (0.18 + 0.16 * sin(drift * 1.4));
-          vMix = fract(aPhase * 0.3183);
+          vAlpha = edgeFade * (0.22 + 0.18 * sin(drift * 1.4));
+          vMix = isSnow;
         }
       `,
       fragmentShader: `
@@ -111,8 +112,8 @@ export function AtmosphereStage({
         void main() {
           float dist = length(gl_PointCoord - vec2(0.5));
           if (dist > 0.5) discard;
-          float soft = pow(1.0 - dist * 2.0, 2.2);
-          vec3 col = mix(uColorA, uColorB, vMix * 0.35);
+          float soft = pow(1.0 - dist * 2.0, 2.1);
+          vec3 col = mix(uColorA, uColorB, vMix * 0.75);
           gl_FragColor = vec4(col, soft * vAlpha);
         }
       `,

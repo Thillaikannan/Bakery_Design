@@ -458,6 +458,17 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           roughness: 0.2,
           metalness: 0.94,
         })
+        const berryGeo = new THREE.SphereGeometry(0.048, 18, 18)
+        const berryMat = new THREE.MeshPhysicalMaterial({
+          color: '#b81d2a',
+          roughness: 0.14,
+          clearcoat: 1.0,
+        })
+        const pineGeo = new THREE.ConeGeometry(0.036, 0.14, 6)
+        const pineMat = new THREE.MeshStandardMaterial({
+          color: '#1e522d',
+          roughness: 0.55,
+        })
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2
           const cMesh = new THREE.Mesh(creamGeo, creamMat)
@@ -467,10 +478,28 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           const gMesh = new THREE.Mesh(goldBallGeo, goldMat)
           gMesh.position.set(Math.cos(a + 0.52) * 0.34, 0.31, Math.sin(a + 0.52) * 0.34)
           heroCakeGroup.add(gMesh)
+
+          // Festive cranberry/holly berries & pine sprig leaves
+          const bMesh = new THREE.Mesh(berryGeo, berryMat)
+          bMesh.position.set(Math.cos(a + 0.26) * 0.52, 0.31, Math.sin(a + 0.26) * 0.52)
+          heroCakeGroup.add(bMesh)
+
+          const pMesh = new THREE.Mesh(pineGeo, pineMat)
+          pMesh.position.set(Math.cos(a + 0.22) * 0.46, 0.3, Math.sin(a + 0.22) * 0.46)
+          pMesh.rotation.z = Math.PI / 2.3
+          pMesh.rotation.y = -a
+          heroCakeGroup.add(pMesh)
         }
         const centerTruffle = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 24), ganacheMat)
         centerTruffle.position.set(0, 0.33, 0)
         heroCakeGroup.add(centerTruffle)
+
+        // Minimalist golden Christmas & New Year star topper
+        const starGeo = new THREE.OctahedronGeometry(0.11, 0)
+        const starMesh = new THREE.Mesh(starGeo, goldMat)
+        starMesh.position.set(0, 0.48, 0)
+        starMesh.scale.set(1, 1.35, 0.45)
+        heroCakeGroup.add(starMesh)
 
         // Dedicated warm spotlight that illuminates the cake as the box opens
         heroCakeSpot = new THREE.PointLight('#ffdca8', 0, 6, 1.4)
@@ -487,6 +516,11 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           creamMat,
           goldBallGeo,
           goldMat,
+          berryGeo,
+          berryMat,
+          pineGeo,
+          pineMat,
+          starGeo,
           centerTruffle.geometry
         )
       } else if (mode === 'scene2') {
@@ -650,6 +684,40 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
         stand.receiveShadow = true
         stageGroup.add(stand)
 
+        // Festive Christmas & New Year garnish ring on tier 1 & gold starburst crown on tier 2
+        const festBerryGeo = new THREE.SphereGeometry(0.045, 16, 16)
+        const festBerryMat = new THREE.MeshPhysicalMaterial({
+          color: '#b81d2a',
+          roughness: 0.14,
+          clearcoat: 1.0,
+        })
+        const festPineGeo = new THREE.ConeGeometry(0.04, 0.15, 6)
+        const festPineMat = new THREE.MeshStandardMaterial({
+          color: '#1e522d',
+          roughness: 0.55,
+        })
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * Math.PI * 2
+          const fb = new THREE.Mesh(festBerryGeo, festBerryMat)
+          fb.position.set(Math.cos(ang) * 1.15, 0.24, Math.sin(ang) * 1.15)
+          stageGroup.add(fb)
+
+          const fp = new THREE.Mesh(festPineGeo, festPineMat)
+          fp.position.set(Math.cos(ang + 0.14) * 1.13, 0.23, Math.sin(ang + 0.14) * 1.13)
+          fp.rotation.z = Math.PI / 2.2
+          fp.rotation.y = -ang
+          stageGroup.add(fp)
+        }
+        const crownStarGeo = new THREE.OctahedronGeometry(0.15, 0)
+        const crownStar = new THREE.Mesh(crownStarGeo, goldMat)
+        crownStar.position.set(0, 1.02, 0)
+        crownStar.scale.set(1, 1.4, 0.4)
+        stageGroup.add(crownStar)
+        const stemCrownGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.22, 16)
+        const stemCrown = new THREE.Mesh(stemCrownGeo, goldMat)
+        stemCrown.position.set(0, 0.9, 0)
+        stageGroup.add(stemCrown)
+
         disposables.push(
           cocoaMat,
           warmCreamMat,
@@ -660,7 +728,13 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
           band2Geo,
           band3Geo,
           standGeo,
-          slateMat
+          slateMat,
+          festBerryGeo,
+          festBerryMat,
+          festPineGeo,
+          festPineMat,
+          crownStarGeo,
+          stemCrownGeo
         )
       } else {
         const haloGeo = new THREE.PlaneGeometry(16, 10)

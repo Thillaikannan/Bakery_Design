@@ -398,9 +398,8 @@ export function App() {
 
               <div
                 ref={heroContentRef}
-                className={`relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-5 pb-12 sm:px-10 sm:pb-14 md:flex-row md:items-end ${
-                  activeChapter === 0 ? 'pointer-events-auto' : 'pointer-events-none'
-                }`}
+                className={`relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-5 pb-12 sm:px-10 sm:pb-14 md:flex-row md:items-end ${activeChapter === 0 ? 'pointer-events-auto' : 'pointer-events-none'
+                  }`}
               >
                 <div className="max-w-xl drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
                   <p className="text-[11px] font-medium tracking-[0.28em] text-[#F2B857] uppercase">
@@ -638,9 +637,8 @@ export function App() {
 
               <div
                 ref={revealMetaRef}
-                className={`relative z-30 mx-auto flex w-full max-w-xl flex-col items-center px-5 pb-7 text-center sm:pb-10 ${
-                  activeChapter === 3 ? 'pointer-events-auto' : 'pointer-events-none'
-                }`}
+                className={`relative z-30 mx-auto flex w-full max-w-xl flex-col items-center px-5 pb-7 text-center sm:pb-10 ${activeChapter === 3 ? 'pointer-events-auto' : 'pointer-events-none'
+                  }`}
               >
                 <p className="text-[11px] tracking-[0.24em] text-[#FDF8F2]/90 uppercase sm:text-xs">
                   {BRAND.reveal.productSubtitle}

@@ -128,10 +128,10 @@ export const CarriedProduct = forwardRef<CarriedProductHandle>(
             <div className="relative flex h-full w-full flex-col justify-between px-[7%] py-[8%] text-center text-[#1A0B1E]">
               <div className="flex items-center justify-between border-b border-[#1A0B1E]/20 pb-1">
                 <span className="font-body text-[clamp(4.5px,0.48vw,6px)] font-medium tracking-[0.16em] text-[#8D2B88] uppercase">
-                  BATCH 01
+                  HOLIDAY
                 </span>
                 <span className="font-body text-[clamp(4.5px,0.48vw,6px)] tracking-[0.14em] text-[#1A0B1E]/70 uppercase">
-                  FRESH
+                  2026–27
                 </span>
               </div>
 
