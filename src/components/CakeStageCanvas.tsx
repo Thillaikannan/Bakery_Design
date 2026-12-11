@@ -712,11 +712,17 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
         const p = progressRef.current
         const ent = entranceRef.current
         const ease = 0.5 - 0.5 * Math.cos(Math.PI * p)
+        const cw = container.clientWidth || window.innerWidth
+        const ch = Math.max(container.clientHeight || window.innerHeight, 1)
+        const aspect = cw / ch
+        const isMob = cw < 768
 
         if (mode === 'hero' && heroBoxRoot && heroLidPivot && heroCakeGroup) {
           // 1. Box starts visibly near top of frame on site open and glides smoothly down onto petals
           const dropY = (1 - ent) * 0.85 + (1 - smooth(0.0, 0.35, p)) * 0.42 - smooth(0.0, 0.35, p) * 0.16
-          heroBoxRoot.position.y = dropY
+          const boxScale = isMob ? Math.max(0.58, Math.min(0.88, aspect * 1.15)) : 1.0
+          heroBoxRoot.scale.setScalar(boxScale)
+          heroBoxRoot.position.y = dropY + (isMob ? 0.3 : 0)
           heroBoxRoot.rotation.y = -0.44 + ease * 0.24
           // Steep downward pitch toward viewer (~80% face-on view of lid, easing slightly as lid opens)
           heroBoxRoot.rotation.x = 0.48 - smooth(0.22, 0.78, p) * 0.2
@@ -733,28 +739,33 @@ export const CakeStageCanvas = forwardRef<CakeStageHandle, CakeStageCanvasProps>
             heroCakeSpot.intensity = openProg * 28
           }
 
-          camera.position.set(0, 2.85 - ease * 0.4, 5.25 - ease * 0.85)
+          const heroCamZ = (5.25 - ease * 0.85) + (isMob ? (1 - Math.min(1, aspect)) * 1.1 : 0)
+          camera.position.set(0, 2.85 - ease * 0.4, heroCamZ)
           camera.lookAt(0, 0.02 + cakeRise * 0.12, 0)
         } else if (mode === 'scene2') {
-          const isMob = window.innerWidth < 768
-          stageGroup.position.set(isMob ? 0 : 0.72, isMob ? 0.35 : 0.05, 0)
+          const mobScale = isMob ? Math.max(0.46, Math.min(0.64, aspect * 0.95)) : 1.0
+          stageGroup.scale.setScalar(mobScale)
+          stageGroup.position.set(isMob ? 0 : 0.72, isMob ? 0.56 : 0.05, 0)
+          const zBack = isMob ? (1 - Math.min(1, aspect)) * 1.25 : 0
           camera.position.set(
-            (isMob ? 0.25 : 0.45) - ease * 0.35,
-            0.95 - ease * 0.18,
-            4.15 - ease * 0.45
+            (isMob ? 0.2 : 0.45) - ease * 0.35,
+            (isMob ? 1.05 : 0.95) - ease * 0.18,
+            4.15 - ease * 0.45 + zBack
           )
-          camera.lookAt(isMob ? 0 : 0.45, 0.0, 0)
+          camera.lookAt(isMob ? 0 : 0.45, isMob ? 0.18 : 0.0, 0)
           stageGroup.rotation.y = 0.65 + ease * 0.45
           keyLight.position.set(2.5 - ease * 1.8, 4.0, 4.2)
         } else if (mode === 'scene3') {
-          const isMob = window.innerWidth < 768
-          stageGroup.position.set(isMob ? 0 : -0.68, isMob ? 0.35 : -0.04, 0)
+          const mobScale = isMob ? Math.max(0.46, Math.min(0.64, aspect * 0.95)) : 1.0
+          stageGroup.scale.setScalar(mobScale)
+          stageGroup.position.set(isMob ? 0 : -0.68, isMob ? 0.54 : -0.04, 0)
+          const zBack = isMob ? (1 - Math.min(1, aspect)) * 1.35 : 0
           camera.position.set(
-            (isMob ? -0.15 : -0.35) + ease * 0.35,
-            0.92 + ease * 0.28,
-            4.55 - ease * 0.55
+            (isMob ? -0.1 : -0.35) + ease * 0.35,
+            (isMob ? 1.02 : 0.92) + ease * 0.28,
+            4.55 - ease * 0.55 + zBack
           )
-          camera.lookAt(isMob ? 0 : -0.4, 0.06, 0)
+          camera.lookAt(isMob ? 0 : -0.4, isMob ? 0.2 : 0.06, 0)
           stageGroup.rotation.y = 0.35 - ease * 0.55
           keyLight.position.set(-2.6 + ease * 2.2, 5.0, 4.0)
         } else {
